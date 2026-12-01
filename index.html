@@ -1,53 +1,637 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171522">
-  <meta name="description" content="Hello, world!">
-  <title>Hello, World!</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #171522;
-      color: #f5eddf;
-    }
-    * { box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(199,169,237,.2), transparent 32rem),
-        radial-gradient(circle at 80% 80%, rgba(242,189,166,.13), transparent 28rem),
-        #171522;
-    }
-    main { text-align: center; }
-    p {
-      margin: 0 0 16px;
-      color: #f2bda6;
-      font-size: .8rem;
-      font-weight: 600;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(3.5rem, 12vw, 7rem);
-      font-weight: 400;
-      letter-spacing: -.06em;
-    }
-    h1 span { color: #c7a9ed; font-style: italic; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOORVERSE — A World of My Own</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  /*
+    NOORVERSE Store — White Edition
+    ألوان النص والتفاصيل من هوية V02، الخلفيات بيضاء مريحة
+  */
+  :root {
+    --white:     #FFFFFF;
+    --off-white: #F9F9F9;
+    --light:     #F4F4F4;
+    --border:    #EBEBEB;
+    --amber:     #DBA872;
+    --amber-dk:  #B87A3A;
+    --rose:      #CD9FB2;
+    --denim:     #4C5F76;
+    --espresso:  #3A2518;
+    --text:      #2A2018;
+    --text-soft: #6B5A4E;
+    --text-mute: #A89080;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--white);
+    color: var(--text);
+    font-family: 'Noto Sans Arabic', sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; width:100%; z-index:100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 3rem;
+    display: flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo {
+    font-family: 'Noto Serif', serif;
+    font-size: 1rem; letter-spacing: 0.24em;
+    color: var(--espresso); font-weight: 600;
+  }
+  .nav-links { display:flex; gap:2.2rem; list-style:none; }
+  .nav-links a {
+    text-decoration:none; color: var(--text-soft);
+    font-size: 0.72rem; letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--espresso); }
+  .nav-ig {
+    font-size: 0.7rem; color: var(--amber-dk);
+    text-decoration:none; letter-spacing: 0.06em;
+    display:flex; align-items:center; gap:0.3rem;
+  }
+  .nav-ig:hover { color: var(--espresso); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+    padding: 8rem 2rem 6rem;
+    background: var(--white);
+    position: relative; overflow:hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(219,168,114,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(205,159,178,0.06) 0%, transparent 50%);
+    pointer-events:none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.6rem; letter-spacing: 0.44em;
+    text-transform:uppercase; color: var(--amber-dk);
+    margin-bottom: 1.8rem;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif', serif;
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    font-weight: 600; color: var(--espresso);
+    line-height: 1; letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
+  }
+  .hero h1 em {
+    font-style:italic; font-weight:400;
+    color: var(--amber-dk);
+  }
+  .hero-rule {
+    width:1px; height:48px;
+    background: linear-gradient(to bottom, transparent, var(--amber), transparent);
+    margin: 1.8rem auto;
+  }
+  .hero-tagline {
+    font-size: 0.65rem; letter-spacing: 0.3em;
+    text-transform:uppercase; color: var(--text-mute);
+    margin-bottom: 2rem;
+  }
+  .hero-desc {
+    max-width: 420px; margin: 0 auto 3.5rem;
+    font-size: 1rem; color: var(--text-soft);
+    line-height: 2.1;
+  }
+  .hero-cta { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+  /* ── BUTTONS ── */
+  .btn-dark {
+    display:inline-block; padding: 0.85rem 2.2rem;
+    background: var(--espresso); color: #fff;
+    text-decoration:none; font-size: 0.7rem;
+    letter-spacing: 0.16em; text-transform:uppercase;
+    transition: background 0.3s;
+    font-family: 'Noto Sans Arabic', sans-serif;
+  }
+  .btn-dark:hover { background: #251509; }
+  .btn-ghost {
+    display:inline-block; padding: 0.85rem 2.2rem;
+    border: 1.5px solid var(--border); color: var(--text-soft);
+    text-decoration:none; font-size: 0.7rem;
+    letter-spacing: 0.16em; text-transform:uppercase;
+    transition: all 0.3s;
+    font-family: 'Noto Sans Arabic', sans-serif;
+  }
+  .btn-ghost:hover { border-color: var(--espresso); color: var(--espresso); }
+
+  /* ── SECTION BASE ── */
+  .s { padding: 7rem 2rem; }
+  .s-alt { background: var(--off-white); }
+  .s-inner { max-width: 1080px; margin: 0 auto; }
+  .s-label {
+    font-size: 0.58rem; letter-spacing: 0.44em;
+    text-transform:uppercase; color: var(--amber-dk);
+    margin-bottom: 0.8rem; display:block;
+  }
+  .s-title {
+    font-family: 'Noto Serif', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 400; color: var(--espresso);
+    line-height: 1.2; margin-bottom: 0.6rem;
+  }
+  .s-rule {
+    width: 36px; height: 1px;
+    background: var(--amber); margin: 1.5rem 0;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display:grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items:center;
+  }
+  .about-text p {
+    font-size: 0.95rem; color: var(--text-soft);
+    margin-bottom: 1.2rem; line-height: 2.1;
+  }
+  .rse-box {
+    aspect-ratio: 3/4;
+    background: var(--light);
+    border: 1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .rse-box::after {
+    content: 'Rse';
+    font-family: 'Noto Serif', serif;
+    font-size: 5rem; font-style:italic;
+    color: rgba(58,37,24,0.06);
+    position:absolute;
+  }
+  .rse-label {
+    position:absolute; bottom:1.2rem; right:1.2rem;
+    font-size: 0.58rem; letter-spacing: 0.18em;
+    text-transform:uppercase; color: var(--text-mute);
+    background: var(--white); padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+  }
+
+  /* ── PRODUCTS ── */
+  .products-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+  .card {
+    background: var(--white);
+    transition: box-shadow 0.3s;
+  }
+  .card:hover { box-shadow: 0 8px 32px rgba(58,37,24,0.08); z-index:1; position:relative; }
+  .card-img {
+    aspect-ratio: 4/3;
+    background: var(--light);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-emoji { font-size: 3rem; opacity: 0.25; }
+  .card-tag {
+    position:absolute; top:1rem; right:1rem;
+    font-size: 0.55rem; letter-spacing: 0.16em;
+    text-transform:uppercase; padding: 0.28rem 0.65rem;
+  }
+  .tag-main { background: var(--espresso); color: #fff; }
+  .tag-soon { background: var(--light); color: var(--text-mute); border: 1px solid var(--border); }
+  .card-body { padding: 1.8rem 2rem; }
+  .card-title {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.3rem; font-weight: 400;
+    color: var(--espresso); margin-bottom: 0.25rem;
+  }
+  .card-sub {
+    font-size: 0.7rem; color: var(--amber-dk);
+    letter-spacing: 0.05em; margin-bottom: 1rem;
+  }
+  .card-desc {
+    font-size: 0.86rem; color: var(--text-soft);
+    line-height: 2.1; margin-bottom: 1.4rem;
+  }
+  .card-inc {
+    font-size: 0.58rem; letter-spacing: 0.22em;
+    text-transform:uppercase; color: var(--text-mute);
+    margin-bottom: 0.5rem;
+  }
+  .card-list { list-style:none; margin-bottom: 1.8rem; }
+  .card-list li {
+    font-size: 0.8rem; color: var(--text-soft);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    display:flex; align-items:center; gap:0.6rem;
+  }
+  .card-list li::before { content:'—'; color: var(--amber); font-size:0.7rem; }
+  .card-foot {
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top: 1.2rem; border-top: 1px solid var(--border);
+  }
+  .card-price {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.5rem; color: var(--espresso);
+  }
+  .card-price-note { font-size: 0.58rem; color: var(--text-mute); }
+  .btn-buy {
+    display:inline-block; padding: 0.6rem 1.4rem;
+    background: var(--espresso); color: #fff;
+    font-size: 0.62rem; letter-spacing: 0.14em;
+    text-transform:uppercase; text-decoration:none;
+    transition: background 0.3s;
+    font-family: 'Noto Sans Arabic', sans-serif;
+  }
+  .btn-buy:hover { background: #251509; }
+  .btn-soon {
+    display:inline-block; padding: 0.6rem 1.4rem;
+    border: 1px solid var(--border); color: var(--text-mute);
+    font-size: 0.62rem; letter-spacing: 0.14em;
+    text-transform:uppercase;
+    font-family: 'Noto Sans Arabic', sans-serif;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-grid {
+    display:grid; grid-template-columns: repeat(3,1fr);
+    gap: 0; margin-top: 4rem;
+    border: 1px solid var(--border);
+  }
+  .step {
+    padding: 2.5rem 2rem;
+    border-left: 1px solid var(--border);
+  }
+  .step:last-child { border-left: none; }
+  .step-n {
+    font-family: 'Noto Serif', serif;
+    font-size: 2.5rem; color: rgba(219,168,114,0.3);
+    line-height:1; margin-bottom: 1rem;
+  }
+  .step-t {
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform:uppercase; color: var(--espresso);
+    margin-bottom: 0.5rem; font-weight: 600;
+  }
+  .step-d { font-size: 0.84rem; color: var(--text-soft); }
+
+  /* ── FAQ ── */
+  .faq-wrap { max-width: 680px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 1.4rem 0;
+  }
+  .faq-q {
+    font-size: 0.93rem; color: var(--espresso);
+    font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .faq-a { font-size: 0.84rem; color: var(--text-soft); }
+
+  /* ── POLICIES ── */
+  .pol-wrap { max-width: 720px; margin: 0 auto; }
+  .pol-wrap h3 {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.05rem; color: var(--espresso);
+    margin: 2.5rem 0 0.6rem; font-weight: 400;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+  }
+  .pol-wrap p, .pol-wrap li {
+    font-size: 0.84rem; color: var(--text-soft); line-height: 2.1;
+  }
+
+  /* ── PLATFORM BANNER ── */
+  .platform-banner {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--amber);
+    padding: 2.5rem 3rem;
+    display:flex; align-items:center; justify-content:space-between;
+    gap: 2rem; flex-wrap: wrap;
+    max-width: 1080px; margin: 0 auto 4rem;
+  }
+  .platform-info h3 {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.1rem; color: var(--espresso); margin-bottom: 0.4rem;
+  }
+  .platform-info p { font-size: 0.82rem; color: var(--text-soft); }
+  .platform-fees {
+    display:flex; gap: 2rem; flex-wrap:wrap;
+  }
+  .fee-item { text-align: center; }
+  .fee-num {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.5rem; color: var(--espresso); display:block;
+  }
+  .fee-label { font-size: 0.6rem; letter-spacing: 0.1em; text-transform:uppercase; color: var(--text-mute); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--espresso);
+    text-align:center; padding: 4rem 2rem;
+  }
+  .foot-logo {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.5rem; color: #fff;
+    letter-spacing: 0.22em; margin-bottom: 0.4rem;
+  }
+  .foot-tag {
+    font-size: 0.58rem; letter-spacing: 0.34em;
+    text-transform:uppercase; color: var(--amber);
+    opacity: 0.7; margin-bottom: 2rem;
+  }
+  footer a {
+    color: rgba(219,168,114,0.8); text-decoration:none;
+    font-size: 0.78rem;
+  }
+  footer a:hover { color: var(--amber); }
+  .foot-copy {
+    font-size: 0.65rem; color: rgba(255,255,255,0.2);
+    margin-top: 2.5rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0.75rem 1.2rem; }
+    .nav-links { display:none; }
+    .about-grid { grid-template-columns:1fr; gap:2.5rem; }
+    .how-grid { grid-template-columns:1fr; }
+    .step { border-left:none; border-bottom: 1px solid var(--border); }
+    .platform-banner { flex-direction:column; }
+    .s { padding: 4.5rem 1.5rem; }
+  }
+</style>
 </head>
 <body>
-  <main>
-    <p>A little beginning</p>
-    <h1>Hello, <span>World!</span></h1>
-  </main>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">NOORVERSE</div>
+  <ul class="nav-links">
+    <li><a href="#about">عن المتجر</a></li>
+    <li><a href="#products">المنتجات</a></li>
+    <li><a href="#how">كيف يعمل</a></li>
+    <li><a href="#faq">الأسئلة</a></li>
+    <li><a href="#policies">السياسات</a></li>
+  </ul>
+  <a href="https://instagram.com/nanasife" target="_blank" class="nav-ig">↗ @nanasife</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-eyebrow">A World of My Own</span>
+  <h1>NOOR<em>VERSE</em></h1>
+  <div class="hero-rule"></div>
+  <p class="hero-tagline">Imagine · Learn · Create · Become</p>
+  <p class="hero-desc">منتجات رقمية أصيلة صُمِّمت لمن يريد أن يبدأ — قوالب وأدوات من رحلة حقيقية.</p>
+  <div class="hero-cta">
+    <a href="#products" class="btn-dark">تصفح المنتجات</a>
+    <a href="#about" class="btn-ghost">تعرّف علينا</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="s" id="about">
+  <div class="s-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="s-label">عن NOORVERSE</span>
+        <h2 class="s-title">عالم نابع من<br>رحلة حقيقية</h2>
+        <div class="s-rule"></div>
+        <p>NOORVERSE ليست مجرد متجر — هي سجل حي لرحلة مؤسسِّتها، تتحول فيه كل تجربة إلى أدوات يستفيد منها الآخرون.</p>
+        <p>كل منتج هنا نابع من لحظة عاشتها Rse وقرّرت توثيقها وتحويلها إلى قالب — يساعدك أنت على البدء بطريقتك.</p>
+        <p>الهوية الإبداعية المعتمدة هي جوهر كل شيء هنا: بصرياً، لغوياً، وقيمياً.</p>
+        <a href="https://instagram.com/nanasife" target="_blank" class="btn-ghost" style="margin-top:1.5rem; display:inline-block">↗ تابعنا على Instagram</a>
+      </div>
+      <div class="rse-box">
+        <span class="rse-label">الشخصية الرسمية · Rse</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="s s-alt" id="products">
+  <div class="s-inner">
+    <div style="text-align:center; margin-bottom:1rem;">
+      <span class="s-label" style="display:block; text-align:center;">المنتجات الرقمية</span>
+      <h2 class="s-title" style="text-align:center;">قوالب صُمِّمت لمن يريد أن يبدأ</h2>
+    </div>
+
+    <!-- Platform info -->
+    <div class="platform-banner">
+      <div class="platform-info">
+        <h3>الدفع والتسليم عبر Payhip</h3>
+        <p>منصة مجانية · تسليم فوري تلقائي · بطاقة + مدى + Apple Pay</p>
+      </div>
+      <div class="platform-fees">
+        <div class="fee-item">
+          <span class="fee-num">5%</span>
+          <span class="fee-label">عمولة المنصة</span>
+        </div>
+        <div class="fee-item">
+          <span class="fee-num">0 ريال</span>
+          <span class="fee-label">اشتراك شهري</span>
+        </div>
+        <div class="fee-item">
+          <span class="fee-num">فوري</span>
+          <span class="fee-label">التسليم</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <div class="card">
+        <div class="card-img">
+          <span class="card-emoji">📖</span>
+          <span class="card-tag tag-main">الإصدار الأول</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">احكي رحلتك</h3>
+          <p class="card-sub">قالب توثيق الرحلة الشخصية · V03</p>
+          <p class="card-desc">قالب رقمي متكامل لتوثيق رحلتك الشخصية، تنظيم أفكارك، وبناء سردية خاصة بك — مهما كانت مرحلتك.</p>
+          <p class="card-inc">يتضمن</p>
+          <ul class="card-list">
+            <li>قالب PDF تفاعلي للتوثيق</li>
+            <li>دليل استخدام بالعربية</li>
+            <li>أقسام: البداية، التحوّل، الدروس</li>
+            <li>صفحات مفتوحة للكتابة الحرة</li>
+          </ul>
+          <div class="card-foot">
+            <div>
+              <div class="card-price">39 ريال</div>
+              <div class="card-price-note">تسليم فوري بعد الدفع</div>
+            </div>
+            <a href="#" class="btn-buy" onclick="return false;">اشتري الآن</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="card">
+        <div class="card-img" style="background:#F7F7F7">
+          <span class="card-emoji">🗂</span>
+          <span class="card-tag tag-soon">قريباً</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">My Year in Pages</h3>
+          <p class="card-sub">قالب المراجعة السنوية</p>
+          <p class="card-desc">راجع عامك بعمق — ماذا حققت، ماذا تعلمت، وإلى أين تتجه. قالب بصري للتأمل والتخطيط.</p>
+          <p class="card-inc">يتضمن</p>
+          <ul class="card-list">
+            <li>مراجعة 12 شهراً</li>
+            <li>أهداف السنة الجديدة</li>
+            <li>كلمة السنة وقصّتها</li>
+          </ul>
+          <div class="card-foot">
+            <div>
+              <div class="card-price" style="font-size:1rem; color:var(--text-mute);">قريباً</div>
+              <div class="card-price-note">سيُعلَن السعر</div>
+            </div>
+            <span class="btn-soon">أُخبرني</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="card">
+        <div class="card-img" style="background:#F4F6F8">
+          <span class="card-emoji">✦</span>
+          <span class="card-tag tag-soon">قريباً</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">The Creative Log</h3>
+          <p class="card-sub">مفكرة الإبداع اليومية</p>
+          <p class="card-desc">أداة يومية لمن يبني مشروعه الإبداعي — توثيق الأفكار، متابعة التقدم، والحفاظ على الزخم.</p>
+          <p class="card-inc">يتضمن</p>
+          <ul class="card-list">
+            <li>يوميات أسبوعية منظمة</li>
+            <li>متتبع الأهداف الإبداعية</li>
+            <li>مساحة reflection شهرية</li>
+          </ul>
+          <div class="card-foot">
+            <div>
+              <div class="card-price" style="font-size:1rem; color:var(--text-mute);">قريباً</div>
+              <div class="card-price-note">سيُعلَن السعر</div>
+            </div>
+            <span class="btn-soon">أُخبرني</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="s" id="how">
+  <div class="s-inner" style="text-align:center;">
+    <span class="s-label" style="display:block; text-align:center;">كيف يعمل المتجر</span>
+    <h2 class="s-title" style="text-align:center;">من الاختيار إلى التسليم</h2>
+    <div class="s-rule" style="margin:1.5rem auto;"></div>
+    <div class="how-grid" style="text-align:right;">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-t">اختر منتجك</div>
+        <div class="step-d">تصفح المنتجات واختر ما يناسب مرحلتك الآن.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-t">ادفع بأمان</div>
+        <div class="step-d">دفع آمن عبر بطاقة ائتمانية أو مدى أو Apple Pay عبر Payhip.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-t">استلم فوراً</div>
+        <div class="step-d">يصلك رابط التحميل تلقائياً فور إتمام الدفع على بريدك الإلكتروني.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s s-alt" id="faq">
+  <div class="s-inner">
+    <div style="text-align:center; margin-bottom:3.5rem;">
+      <span class="s-label" style="display:block; text-align:center;">الأسئلة الشائعة</span>
+      <h2 class="s-title" style="text-align:center;">كل ما تريد معرفته</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <p class="faq-q">كيف أستلم المنتج بعد الشراء؟</p>
+        <p class="faq-a">فور إتمام الدفع يصلك رابط التحميل تلقائياً على بريدك الإلكتروني. التسليم فوري.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">ما طرق الدفع المقبولة؟</p>
+        <p class="faq-a">نقبل بطاقات Visa وMastercard ومدى (للعملاء من السعودية)، وApple Pay، وباقي البطاقات الشائعة.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">هل يمكنني استرداد المبلغ؟</p>
+        <p class="faq-a">نظراً لطبيعة المنتجات الرقمية القابلة للتحميل الفوري، لا يُقبل الاسترداد بعد تحميل الملف. إذا واجهت مشكلة تقنية موثّقة تواصل معنا عبر Instagram.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">هل يمكنني مشاركة المنتج مع آخرين؟</p>
+        <p class="faq-a">الترخيص للاستخدام الشخصي فقط. لا يُسمح بإعادة البيع أو التوزيع أو التعديل بقصد النشر التجاري.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">ما البرامج التي أحتاجها؟</p>
+        <p class="faq-a">تعمل القوالب على أي جهاز يدعم PDF. إن احتاج المنتج برنامجاً إضافياً سيُذكر صراحةً في الوصف.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">كيف أتواصل معكم؟</p>
+        <p class="faq-a">تواصل معنا عبر Instagram <a href="https://instagram.com/nanasife" target="_blank" style="color:var(--amber-dk)">@nanasife</a> أو عبر البريد المرفق في رسالة الشراء.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POLICIES -->
+<section class="s" id="policies">
+  <div class="s-inner">
+    <span class="s-label">السياسات القانونية</span>
+    <h2 class="s-title">الشروط والخصوصية</h2>
+    <div class="s-rule"></div>
+    <div class="pol-wrap">
+      <h3>ترخيص المنتجات</h3>
+      <p>جميع المنتجات مرخصة للاستخدام الشخصي فقط. لا يُسمح بإعادة البيع، التوزيع، أو تعديل المحتوى لأغراض تجارية دون إذن كتابي مسبق من NOORVERSE.</p>
+      <h3>سياسة الخصوصية</h3>
+      <p>نجمع فقط البيانات الضرورية لإتمام عملية الشراء (البريد الإلكتروني، بيانات الدفع). لا نشارك بياناتك مع أطراف ثالثة. بياناتك محمية وفق سياسة Payhip.</p>
+      <h3>سياسة الاسترداد</h3>
+      <p>المنتجات الرقمية غير قابلة للاسترداد بعد تحميلها. في حال وجود خلل تقني موثَّق يُدرس الطلب بشكل فردي خلال 48 ساعة. تواصل عبر <a href="https://instagram.com/nanasife" target="_blank" style="color:var(--amber-dk)">@nanasife</a>.</p>
+      <h3>حدود المسؤولية</h3>
+      <p>المنتجات أدوات للمساعدة والإلهام. NOORVERSE غير مسؤولة عن النتائج الفردية لاستخدام أي قالب أو منتج رقمي.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">NOORVERSE</div>
+  <div class="foot-tag">A World of My Own</div>
+  <p style="font-size:0.58rem; letter-spacing:0.28em; color:rgba(219,168,114,0.4); margin-bottom:1.5rem; text-transform:uppercase">
+    Imagine · Learn · Create · Become
+  </p>
+  <a href="https://instagram.com/nanasife" target="_blank">Instagram @nanasife ↗</a>
+  <div class="foot-copy">© 2026 NOORVERSE · جميع الحقوق محفوظة</div>
+</footer>
+
 </body>
 </html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOORVERSE — معاينة القوالب V04</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:     #F7E5CC;
+    --cream-bg:  #F7E7CF;
+    --amber:     #DBA872;
+    --amber-dk:  #C4924A;
+    --rose:      #CD9FB2;
+    --denim:     #4C5F76;
+    --espresso:  #573E37;
+    --espresso2: #442922;
+    --ink:       #2B1E18;
+    --paper:     #FDFAF4;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--cream-bg);
+    color: var(--ink);
+    font-family: 'Noto Sans Arabic', sans-serif;
+    font-weight: 300;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--espresso);
+    padding: 1.2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .topbar-logo {
+    font-family: 'Noto Serif', serif;
+    color: var(--cream-bg); font-size: 1rem; letter-spacing: 0.22em;
+  }
+  .topbar-label {
+    font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--amber); opacity: 0.8;
+  }
+  .status-badge {
+    font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+    background: rgba(205,159,178,0.25); color: var(--rose);
+    border: 1px solid var(--rose); padding: 0.25rem 0.7rem;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    max-width: 900px; margin: 0 auto;
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+  }
+  .intro-label {
+    font-size: 0.6rem; letter-spacing: 0.38em; text-transform: uppercase;
+    color: var(--amber-dk); margin-bottom: 1rem; display: block;
+  }
+  .intro h1 {
+    font-family: 'Noto Serif', serif;
+    font-size: 2rem; color: var(--espresso); font-weight: 400;
+    margin-bottom: 1rem;
+  }
+  .intro p {
+    font-size: 0.88rem; color: var(--espresso); opacity: 0.7;
+    max-width: 560px; margin: 0 auto; line-height: 2;
+  }
+  .h-rule { width: 40px; height: 1.5px; background: var(--amber); margin: 1.5rem auto; }
+
+  /* ── NOTICE BAR ── */
+  .notice {
+    background: rgba(76,95,118,0.1);
+    border: 1px solid rgba(76,95,118,0.25);
+    border-right: 3px solid var(--denim);
+    padding: 1rem 1.5rem;
+    margin: 2rem auto;
+    max-width: 900px;
+    font-size: 0.82rem; color: var(--denim);
+    line-height: 1.8;
+  }
+  .notice strong { color: var(--espresso); }
+
+  /* ── SECTION ── */
+  .section {
+    max-width: 1100px; margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+  }
+  .section-label {
+    font-size: 0.6rem; letter-spacing: 0.38em; text-transform: uppercase;
+    color: var(--amber-dk); margin-bottom: 0.6rem; display: block;
+  }
+  .section-title {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.5rem; color: var(--espresso); font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+  .section-desc {
+    font-size: 0.84rem; color: var(--espresso); opacity: 0.65;
+    max-width: 620px; line-height: 1.9; margin-bottom: 2.5rem;
+  }
+
+  /* ── COVER GRID ── */
+  .cover-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .cover-tile {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .cover-tile-inner {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.5rem;
+    transition: opacity 0.3s;
+  }
+  .cover-tile:hover .cover-tile-inner { opacity: 0.85; }
+
+  /* كل تايل بلونه */
+  .t1 { background: linear-gradient(145deg, #E8D5B7, #D4B896); }
+  .t2 { background: linear-gradient(145deg, #DDD0B8, #C9B48A); }
+  .t3 { background: linear-gradient(145deg, #E2D3B5, #CCAA7E); }
+  .t4 { background: linear-gradient(145deg, #D8CAAA, #C4A272); }
+  .t5 { background: linear-gradient(145deg, #E0D0B0, #CBC090); /* center — no char */ }
+  .t6 { background: linear-gradient(145deg, #DBC9A8, #C6A070); }
+  .t7 { background: linear-gradient(145deg, #D6C8A8, #C09E6E); }
+  .t8 { background: linear-gradient(145deg, #DDD0B2, #C8A880); }
+  .t9 { background: linear-gradient(145deg, #D4C6A0, #BEA06C); }
+
+  .tile-num {
+    position: absolute; top: 6px; right: 8px;
+    font-size: 0.55rem; color: rgba(87,62,55,0.4);
+    letter-spacing: 0.1em;
+  }
+  .tile-icon { font-size: 2rem; opacity: 0.5; }
+  .tile-desc {
+    font-size: 0.55rem; text-align: center;
+    color: var(--espresso); opacity: 0.6;
+    padding: 0 0.5rem; line-height: 1.4;
+  }
+
+  /* خطوط الربط بين التايلز */
+  .cover-grid::after {
+    content: none; /* نستخدم border بدل */
+  }
+  .cover-tile { border: 0.5px solid rgba(87,62,55,0.1); }
+
+  /* ── STORY PAGE PREVIEW ── */
+  .story-preview {
+    max-width: 400px; margin: 0 auto;
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #2C2416 0%, #3D2E1E 60%, #4A3826 100%);
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(87,62,55,0.3);
+  }
+  /* خلفية مقهى/نافذة */
+  .story-bg-glow {
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 70%; height: 50%;
+    background: radial-gradient(ellipse, rgba(219,168,114,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .story-bg-glow2 {
+    position: absolute;
+    bottom: -10%; left: -10%;
+    width: 50%; height: 40%;
+    background: radial-gradient(ellipse, rgba(205,159,178,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* دائرة الصورة */
+  .story-circle {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--amber) 0%, var(--amber-dk) 100%);
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid rgba(247,229,204,0.3);
+  }
+  .story-circle-icon { font-size: 2.5rem; opacity: 0.6; }
+
+  /* خطوط الكتابة */
+  .story-lines {
+    position: absolute;
+    top: 10rem; right: 1rem; left: 1rem;
+  }
+  .story-line-row {
+    display: flex; flex-direction: column;
+    gap: 0;
+    margin-bottom: 0;
+  }
+  .story-text-line {
+    font-family: 'Noto Sans Arabic', sans-serif;
+    font-size: 0.65rem; color: rgba(247,229,204,0.8);
+    text-align: right; padding: 0 0.5rem 2px;
+    line-height: 1;
+    font-style: italic;
+  }
+  .story-underline {
+    height: 0.5px;
+    background: rgba(255,255,255,0.25);
+    margin-bottom: 1.2rem;
+  }
+
+  /* شارة NOORVERSE */
+  .story-badge {
+    position: absolute;
+    bottom: 1rem; left: 1rem;
+    font-family: 'Noto Serif', serif;
+    font-size: 0.55rem; letter-spacing: 0.22em;
+    color: rgba(219,168,114,0.6);
+    text-transform: uppercase;
+  }
+
+  /* ── CLOSING PAGE PREVIEW ── */
+  .closing-preview {
+    max-width: 400px; margin: 0 auto;
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #251A12 0%, #352417 60%, #3E2D1A 100%);
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(87,62,55,0.3);
+  }
+  .closing-glow {
+    position: absolute;
+    top: 10%; left: 50%; transform: translateX(-50%);
+    width: 60%; height: 40%;
+    background: radial-gradient(ellipse, rgba(219,168,114,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .closing-items {
+    position: absolute;
+    bottom: 2rem; right: 1.5rem; left: 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-end;
+    justify-content: flex-start;
+  }
+  .closing-obj { font-size: 1.5rem; opacity: 0.3; }
+  .closing-center {
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    text-align: center; width: 80%;
+  }
+  .closing-quote-area {
+    border: 0.5px solid rgba(219,168,114,0.25);
+    padding: 1.2rem;
+    background: rgba(0,0,0,0.2);
+  }
+  .closing-quote-label {
+    font-size: 0.5rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: rgba(219,168,114,0.5); margin-bottom: 0.6rem; display: block;
+  }
+  .closing-quote-text {
+    font-family: 'Noto Sans Arabic', sans-serif;
+    font-size: 0.72rem; color: rgba(247,229,204,0.6);
+    line-height: 1.8; font-style: italic;
+  }
+  .closing-badge {
+    position: absolute;
+    bottom: 1rem; right: 50%; transform: translateX(50%);
+    font-family: 'Noto Serif', serif;
+    font-size: 0.5rem; letter-spacing: 0.22em;
+    color: rgba(219,168,114,0.4); text-transform: uppercase;
+  }
+
+  /* ── STATUS TABLE ── */
+  .status-wrap {
+    max-width: 900px; margin: 3rem auto 0;
+    padding: 0 2rem;
+  }
+  .status-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .status-table th {
+    text-align: right; padding: 0.6rem 1rem;
+    background: var(--espresso); color: var(--cream-bg);
+    font-size: 0.65rem; letter-spacing: 0.1em; font-weight: 400;
+  }
+  .status-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(87,62,55,0.1);
+    color: var(--espresso); line-height: 1.6;
+  }
+  .status-table tr:nth-child(even) td { background: rgba(247,229,204,0.4); }
+  .ok { color: #4a7c3f; font-weight: 600; }
+  .warn { color: #b05a0f; font-weight: 600; }
+  .block { color: #8B2020; font-weight: 600; }
+
+  /* ── BLOCKERS ── */
+  .blockers {
+    max-width: 900px; margin: 2rem auto;
+    padding: 0 2rem;
+  }
+  .blocker-item {
+    background: rgba(139,32,32,0.06);
+    border-right: 3px solid #8B2020;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.82rem; color: var(--espresso); line-height: 1.7;
+  }
+  .blocker-num {
+    font-weight: 600; color: #8B2020; margin-left: 0.5rem;
+  }
+
+  /* ── FOOTER ── */
+  .footer-note {
+    text-align: center; padding: 3rem 2rem;
+    font-size: 0.72rem; color: var(--espresso); opacity: 0.4;
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 600px) {
+    .cover-grid { max-width: 320px; }
+    .story-preview, .closing-preview { max-width: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">NOORVERSE</div>
+  <div class="topbar-label">معاينة القوالب — V04</div>
+  <div class="status-badge">قيد المراجعة</div>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <span class="intro-label">Post 1 · My Journey Starts Here</span>
+  <h1>معاينة القوالب الرسمية</h1>
+  <div class="h-rule"></div>
+  <p>هذه معاينة بصرية للقوالب الثلاثة المُوثَّقة في Notion — الغلاف (3×3)، صفحة القصة، وصفحة الختام. القوالب مبنية وفق المراجع الرسمية المعتمدة.</p>
+</div>
+
+<!-- NOTICE FROM NOTION -->
+<div class="notice" style="max-width:900px; margin: 0 auto 1rem; padding: 1rem 2rem;">
+  <strong>📋 ما وجدته في Notion — V04 (22 نوفمبر 2026):</strong><br>
+  حالة الاستلام: <span style="color:#8B2020; font-weight:600">غير مكتمل — محجوب</span><br>
+  المشكلة: الشريحة 8 مُصدَّرة بوسم <strong>9/9</strong> بدل <strong>8/9</strong> — لا يمكن استخدامها. لا يوجد ملف Canva كامل بـ 10 شرائح. محتوى ZIP غير مُتحقق.
+</div>
+
+<!-- ═══════════════════════════════════
+     قالب 1: الغلاف 3×3
+     ═══════════════════════════════════ -->
+<div class="section">
+  <span class="section-label">القالب الأول</span>
+  <h2 class="section-title">الغلاف — شبكة 3×3</h2>
+  <p class="section-desc">صورة كبيرة واحدة مقسَّمة إلى 9 مربعات منفصلة. كل مربع منشور مستقل، وتجتمع الـ 9 معاً لتشكّل لوحة واحدة متكاملة. تسري خطوط رابطة رفيعة بين الحواف لتوحيد الصورة الكبيرة.</p>
+
+  <div class="cover-grid">
+    <!-- Row 1 -->
+    <div class="cover-tile t1">
+      <span class="tile-num">1</span>
+      <div class="cover-tile-inner">
+        <span class="tile-icon">🎧</span>
+        <span class="tile-desc">Noor تستمع للموسيقى<br>بسماعات الأذن</span>
+      </div>
+    </div>
+    <div class="cover-tile t2">
+      <span class="tile-num">2</span>
+      <div class="cover-tile-inner">
+        <span class="tile-icon">☕</span>
+        <span class="tile-desc">تجلس بالنافذة<br>مع كوب القطة</span>
+      </div>
+    </div>
+    <div class="cover-tile t3">
+      <span class="tile-num">3</span>
+      <div class="cover-tile-inner">
+        <span class="tile-icon">🏃‍♀️</span>
+        <span class="tile-desc">تشرب الماء<br>بعد التمرين</span>
+      </div>
+    </div>
+    <!-- Row 2 -->
+    <div class="cover-tile t4">
+      <span class="tile-num">4</span>
+      <div class="cover-tile-inner">
+        <span class="tile-icon">📚</span>
+        <span class="tile-desc">تقرأ كتاباً</span>
+      </div>
+    </div>
+    <div class="cover-tile t5" style="position:relative">
+      <span class="tile-num">5</span>
+      <div class="cover-tile-inner">
+        <span class="tile-icon">🌅</span>
+        <span class="tile-desc">نافذة المدينة<br>غروب + كاميرا<br><span style="font-size:0.5rem;opacity:0.5">بدون شخصية</span></span>
+      </div>
+    </div>
+    <div class="cover-tile t6">
+      <span class="tile-num">6</span>
+      <div class="cover-tile-inner">
+        <span class="tile-icon">🎒</span>
+        <span class="tile-desc">Noor من الخلف<br>حقيبة + أفق المدينة<br><span style="font-size:0.45rem; color:#8B2020; opacity:0.8">★ المختارة للقصة 1</span></span>
+      </div>
+    </div>
+    <!-- Row 3 -->
+    <div class="cover-tile t7">
+      <span class="tile-num">7</span>
+      <div class="cover-tile-inner">
+        <span class="tile-icon">📸</span>
+        <span class="tile-desc">تلتقط صورة</span>
+      </div>
+    </div>
+    <div class="cover-tile t8">
+      <span class="tile-num">8</span>
+      <div class="cover-tile-inner">
+        <span class="tile-icon">💻</span>
+        <span class="tile-desc">تعمل على<br>اللابتوب</span>
+      </div>
+    </div>
+    <div class="cover-tile t9">
+      <span class="tile-num">9</span>
+      <div class="cover-tile-inner">
+        <span class="tile-icon">🌙</span>
+        <span class="tile-desc">ترتاح بالليل<br>مع الكتب والقطة</span>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center; font-size:0.65rem; color:var(--espresso); opacity:0.4; margin-top:1rem; letter-spacing:0.08em">
+    التايل 6 هو الغلاف المختار لـ "Post 1 — My journey starts here" · مدينة مصر، الشخصية من الخلف
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════
+     قالب 2: صفحة القصة
+     ═══════════════════════════════════ -->
+<div class="section" style="background: rgba(87,62,55,0.04); padding: 3rem 2rem 4rem;">
+  <span class="section-label">القالب الثاني</span>
+  <h2 class="section-title">صفحة القصة — Story Page</h2>
+  <p class="section-desc">خلفية مقهى/نافذة دافئة معتمة. دائرة صورة كبيرة أعلى اليسار (قابلة للتغيير). خطوط أفقية بيضاء رفيعة تمتد عبر الصفحة. النص بخط مكتوب باليد فوق كل خط.</p>
+
+  <div class="story-preview">
+    <div class="story-bg-glow"></div>
+    <div class="story-bg-glow2"></div>
+
+    <!-- دائرة الصورة -->
+    <div class="story-circle">
+      <span class="story-circle-icon">👩</span>
+    </div>
+
+    <!-- خطوط القصة -->
+    <div class="story-lines">
+      <div class="story-line-row">
+        <div class="story-text-line">مرحباً، اسمي نورهان</div>
+        <div class="story-underline"></div>
+      </div>
+      <div class="story-line-row">
+        <div class="story-text-line">وهذه بداية رحلتي...</div>
+        <div class="story-underline"></div>
+      </div>
+      <div class="story-line-row">
+        <div class="story-text-line">كان لديّ خوف من الخطأ</div>
+        <div class="story-underline"></div>
+      </div>
+      <div class="story-line-row">
+        <div class="story-text-line">لكنني قررت المُضيَّ</div>
+        <div class="story-underline"></div>
+      </div>
+      <div class="story-line-row">
+        <div class="story-text-line">لأن عدم المحاولة هو الخسارة الحقيقية</div>
+        <div class="story-underline"></div>
+      </div>
+      <div class="story-line-row">
+        <div class="story-text-line" style="opacity:0.3">— نص القصة من صفحة Writer —</div>
+        <div class="story-underline"></div>
+      </div>
+    </div>
+
+    <div class="story-badge">NOORVERSE · Story Page</div>
+  </div>
+
+  <p style="text-align:center; font-size:0.65rem; color:var(--espresso); opacity:0.4; margin-top:1rem; letter-spacing:0.08em">
+    المرجع الرسمي: Canva asset MAHbYKhjS1k · الخلفية والدائرة قابلتان للتغيير · النص من Writer
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════
+     قالب 3: صفحة الختام
+     ═══════════════════════════════════ -->
+<div class="section">
+  <span class="section-label">القالب الثالث</span>
+  <h2 class="section-title">صفحة الختام — Closing Page</h2>
+  <p class="section-desc">خلفية مقهى/نافذة دافئة (أريكة + دفتر + لابتوب + كوب القطة). مساحة مفتوحة في المركز لنص الختام — اقتباس أو سؤال أو رسالة من Writer. بدون شخصية، بدون خطوط، بدون تفاصيل زخرفية إضافية.</p>
+
+  <div class="closing-preview">
+    <div class="closing-glow"></div>
+
+    <!-- عناصر المقهى -->
+    <div class="closing-items">
+      <span class="closing-obj">🛋️</span>
+      <span class="closing-obj">📓</span>
+      <span class="closing-obj">💻</span>
+      <span class="closing-obj">☕</span>
+    </div>
+
+    <!-- مساحة الاقتباس -->
+    <div class="closing-center">
+      <div class="closing-quote-area">
+        <span class="closing-quote-label">نص الختام</span>
+        <p class="closing-quote-text">
+          كل بداية تستحق الشجاعة.<br>
+          ما الذي تتمنى لو بدأته اليوم؟
+        </p>
+      </div>
+    </div>
+
+    <div class="closing-badge">NOORVERSE · Closing Page</div>
+  </div>
+
+  <p style="text-align:center; font-size:0.65rem; color:var(--espresso); opacity:0.4; margin-top:1rem; letter-spacing:0.08em">
+    المرجع الرسمي: Canva asset MAHbYEStZ3Y · الخلفية قابلة للتغيير · النص من Writer
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════
+     حالة V04 من Notion
+     ═══════════════════════════════════ -->
+<div class="status-wrap">
+  <span class="section-label">تقرير V04 من Notion</span>
+  <h2 class="section-title" style="font-family:'Noto Serif',serif; font-size:1.3rem; color:var(--espresso); margin-bottom:1.5rem">حالة كل مكوّن</h2>
+  <table class="status-table">
+    <tr>
+      <th>المكوّن</th>
+      <th>الحالة</th>
+      <th>التفاصيل</th>
+    </tr>
+    <tr>
+      <td>التصميم البصري</td>
+      <td class="ok">✓ معتمد</td>
+      <td>الألوان والهوية والهيكل لم تتغير</td>
+    </tr>
+    <tr>
+      <td>ملف PDF (10 صفحات)</td>
+      <td class="ok">✓ موجود</td>
+      <td>NOORVERSE_Post01_Final_V03.pdf — 10 صفحات مؤكدة</td>
+    </tr>
+    <tr>
+      <td>الشريحة 1–7 و9–10</td>
+      <td class="ok">✓ موجودة</td>
+      <td>9 صور بأبعاد 1254×1254 صحيحة</td>
+    </tr>
+    <tr>
+      <td>الشريحة 8</td>
+      <td class="block">✗ مشكلة</td>
+      <td>الملف الموجود مُوسَم 9/9 بدل 8/9 — يجب تصدير نسخة صحيحة من Canva</td>
+    </tr>
+    <tr>
+      <td>ملف ZIP</td>
+      <td class="warn">⚠ غير مؤكد</td>
+      <td>لم يُتحقق من المحتوى — سجل سابق يشير إلى 8 صور فقط</td>
+    </tr>
+    <tr>
+      <td>Canva كامل (10 شرائح)</td>
+      <td class="block">✗ مفقود</td>
+      <td>الموجود أجزاء منفصلة فقط — لا يوجد ملف Canva كامل</td>
+    </tr>
+    <tr>
+      <td>نصوص القصة</td>
+      <td class="ok">✓ ثابتة</td>
+      <td>لم تُعدَّل — محفوظة كما هي</td>
+    </tr>
+    <tr>
+      <td>النشر والجدولة</td>
+      <td class="warn">⚠ لم يتم</td>
+      <td>لا نشر حتى اكتمال الحزمة وموافقتك</td>
+    </tr>
+  </table>
+</div>
+
+<!-- الحواجب -->
+<div class="blockers">
+  <h3 style="font-family:'Noto Serif',serif; font-size:1.1rem; color:var(--espresso); margin-bottom:1rem; font-weight:400">
+    العوائق المتبقية قبل الإرسال النهائي
+  </h3>
+  <div class="blocker-item"><span class="blocker-num">1.</span> صورة الشريحة 8 بوسم صحيح (8/9) — تحتاج تصدير من Canva</div>
+  <div class="blocker-item"><span class="blocker-num">2.</span> ربط الـ 10 صور بصفحة Notion وبناء ZIP مُتحقَّق منه (10 ملفات)</div>
+  <div class="blocker-item"><span class="blocker-num">3.</span> إيجاد أو بناء ملف Canva كامل (10 شرائح) قابل للتعديل</div>
+</div>
+
+<div class="footer-note">
+  NOORVERSE · معاينة القوالب V04 · مبني على بيانات Notion بتاريخ 22 نوفمبر 2026<br>
+  لا نشر ولا اعتماد نهائي دون موافقة صريحة
+</div>
+
+</body>
+</html>
