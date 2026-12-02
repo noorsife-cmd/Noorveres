@@ -14,7 +14,7 @@
 
 ## المتجر
 
-- **المنصة:** Payhip
+- **المنصة:** سلة
 - **الإنستغرام:** [@nanasife](https://instagram.com/nanasife)
 
 ## القوالب
