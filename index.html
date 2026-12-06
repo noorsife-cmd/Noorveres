@@ -398,6 +398,15 @@
   .hero-stage { position:relative; display:flex; justify-content:center; }
   .hero-stage::before { content:''; position:absolute; bottom:-18px; width:78%; height:46px; background:rgba(243,201,165,.9); border-radius:50%; filter:blur(1px); }
   .hero-stage img { position:relative; width:min(300px,70%); border-radius:10px; box-shadow:0 30px 60px rgba(0,0,0,.45); transform:rotate(-3deg); }
+
+  .hero-stage { flex-direction:column; align-items:center; }
+  .hero-slides { position:relative; width:min(300px,70%); aspect-ratio:3/4.1; }
+  .hero-slide { position:absolute; inset:0; opacity:0; transform:translateX(24px) rotate(-3deg) scale(.96); transition:opacity .7s ease, transform .7s ease; pointer-events:none; display:flex; align-items:center; justify-content:center; }
+  .hero-slide.on { opacity:1; transform:rotate(-3deg); pointer-events:auto; }
+  .hero-slide img { width:100%; max-height:100%; object-fit:contain; transform:none; }
+  .hero-dots { position:relative; display:flex; gap:.5rem; margin-top:2.2rem; }
+  .hero-dots button { width:9px; height:9px; border-radius:50%; border:none; background:rgba(255,255,255,.3); padding:0; cursor:pointer; transition:all .3s; }
+  .hero-dots button.on { background:var(--amber); width:26px; border-radius:6px; }
   .hero-chip { position:absolute; bottom:14px; right:6%; background:#fff; color:var(--espresso); border-radius:12px; padding:.55rem .9rem; font-size:.7rem; box-shadow:0 10px 30px rgba(0,0,0,.25); }
   .hero-chip b { color:var(--amber-dk); }
 
@@ -458,8 +467,16 @@
       </div>
     </div>
     <div class="hero-stage">
-      <img src="assets/rse-diaries.jpg" alt="Rse Diaries — My Journey Starts Here">
-      <div class="hero-chip"><b>Rse Diaries</b><br>5 دولارات · PDF</div>
+      <div class="hero-slides">
+        <a class="hero-slide on" href="https://payhip.com/b/23oWq" target="_blank" rel="noopener" data-t="Rse Diaries" data-s="دفتر يوميات · PDF"><img src="assets/rse-diaries.jpg" alt="Rse Diaries"></a>
+        <a class="hero-slide" href="https://payhip.com/b/3pCQL" target="_blank" rel="noopener" data-t="My Little Journey with Rse" data-s="كتاب تلوين ونشاط · PDF"><img src="assets/my-little-journey.jpg" alt="My Little Journey with Rse" loading="lazy"></a>
+        <a class="hero-slide" href="https://payhip.com/b/OCjEl" target="_blank" rel="noopener" data-t="My Life Organizer" data-s="قالب Notion"><img src="assets/cover-004.jpg" alt="My Life Organizer" loading="lazy"></a>
+        <a class="hero-slide" href="https://payhip.com/b/isMv3" target="_blank" rel="noopener" data-t="Your Story" data-s="قالب Canva"><img src="assets/cover-005.jpg" alt="Your Story" loading="lazy"></a>
+        <a class="hero-slide" href="https://payhip.com/b/rjvlT" target="_blank" rel="noopener" data-t="مراجعة العام" data-s="دفتر للطباعة · PDF"><img src="assets/annual-review.jpg" alt="مراجعة العام" loading="lazy"></a>
+        <a class="hero-slide" href="https://payhip.com/b/vRmiW" target="_blank" rel="noopener" data-t="رحلتي" data-s="دفتر يوميات · PDF"><img src="assets/my-journey-journal.jpg" alt="رحلتي" loading="lazy"></a>
+      </div>
+      <div class="hero-chip"><b id="hc-t">Rse Diaries</b><br><span id="hc-s">دفتر يوميات · PDF</span> · 5 دولارات</div>
+      <div class="hero-dots"><button aria-label="منتج 1" class="on"></button><button aria-label="منتج 2"></button><button aria-label="منتج 3"></button><button aria-label="منتج 4"></button><button aria-label="منتج 5"></button><button aria-label="منتج 6"></button></div>
     </div>
   </div>
 </section>
@@ -784,5 +801,12 @@
   <div class="foot-copy">© 2026 NOORVERSE · جميع الحقوق محفوظة</div>
 </footer>
 
+<script>
+(function(){var sl=document.querySelectorAll('.hero-slide'),dots=document.querySelectorAll('.hero-dots button'),t=document.getElementById('hc-t'),u=document.getElementById('hc-s'),i=0,timer;
+function show(n){i=(n+sl.length)%sl.length;sl.forEach(function(e,k){e.classList.toggle('on',k===i)});dots.forEach(function(e,k){e.classList.toggle('on',k===i)});t.textContent=sl[i].dataset.t;u.textContent=sl[i].dataset.s;}
+function start(){timer=setInterval(function(){show(i+1)},3500)}
+dots.forEach(function(d,k){d.addEventListener('click',function(){clearInterval(timer);show(k);start()})});
+var st=document.querySelector('.hero-stage');st.addEventListener('mouseenter',function(){clearInterval(timer)});st.addEventListener('mouseleave',start);start();})();
+</script>
 </body>
 </html>
