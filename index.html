@@ -172,7 +172,7 @@
     position:relative; overflow:hidden;
   }
   .rse-box::after {
-    content: 'Rse';
+    content: '';
     font-family: 'Noto Serif', serif;
     font-size: 5rem; font-style:italic;
     color: rgba(58,37,24,0.06);
@@ -376,9 +376,59 @@
     .platform-banner { flex-direction:column; }
     .s { padding: 4.5rem 1.5rem; }
   }
+
+  /* ── REFERENCE-INSPIRED STORE LAYOUT (announce bar, dark hero, image cards, featured) ── */
+  .announce { position:fixed; top:0; width:100%; z-index:101; height:34px; background:#F3C9A5; color:var(--espresso);
+    display:flex; align-items:center; justify-content:center; gap:.8rem; font-size:.72rem; letter-spacing:.04em; }
+  .announce a { color:var(--espresso); font-weight:600; text-decoration:underline; }
+  nav { top:34px; }
+  .hero { min-height:auto; display:block; text-align:right; padding:11rem 2rem 6rem; background:var(--espresso); color:#fff; }
+  .hero::before { background: radial-gradient(ellipse at 25% 40%, rgba(219,168,114,.22) 0%, transparent 55%); }
+  .hero-grid { position:relative; max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1.1fr .9fr; gap:4rem; align-items:center; }
+  .hero h1 { color:#fff; font-size:clamp(2.6rem,6.5vw,5rem); letter-spacing:.05em; }
+  .hero h1 em { color:var(--amber); }
+  .hero-eyebrow { color:var(--amber); }
+  .hero-tagline { color:rgba(255,255,255,.55); }
+  .hero-desc { margin:0 0 2.2rem; color:rgba(255,255,255,.78); max-width:460px; }
+  .hero-cta { justify-content:flex-start; }
+  .hero .btn-dark { background:var(--amber); color:var(--espresso); font-weight:600; }
+  .hero .btn-dark:hover { background:#e9bd8c; }
+  .hero .btn-ghost { border-color:rgba(255,255,255,.35); color:#fff; }
+  .hero .btn-ghost:hover { border-color:var(--amber); color:var(--amber); }
+  .hero-stage { position:relative; display:flex; justify-content:center; }
+  .hero-stage::before { content:''; position:absolute; bottom:-18px; width:78%; height:46px; background:rgba(243,201,165,.9); border-radius:50%; filter:blur(1px); }
+  .hero-stage img { position:relative; width:min(300px,70%); border-radius:10px; box-shadow:0 30px 60px rgba(0,0,0,.45); transform:rotate(-3deg); }
+  .hero-chip { position:absolute; bottom:14px; right:6%; background:#fff; color:var(--espresso); border-radius:12px; padding:.55rem .9rem; font-size:.7rem; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  .hero-chip b { color:var(--amber-dk); }
+
+  .products-grid { gap:1.4rem; background:transparent; border:none; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  @media (min-width:960px){ .products-grid { grid-template-columns:repeat(3,1fr); } }
+  .card { border:1px solid var(--border); border-radius:20px; overflow:hidden; background:#fff; }
+  .card-img { aspect-ratio:4/5; background:#FBE9DA; border-bottom:none; margin:.9rem .9rem 0; border-radius:14px; overflow:hidden; }
+  .card-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card-tag { top:.7rem; right:.7rem; border-radius:20px; }
+  .card-body { padding:1.1rem 1.3rem 1.4rem; }
+  .card-title { font-size:1.08rem; }
+  .card-sub { margin-bottom:.5rem; }
+  .card-desc { font-size:.8rem; line-height:1.9; margin-bottom:1rem; }
+  .card-inc, .card-list { display:none; }
+  .card-foot { border-top:none; padding-top:0; flex-wrap:wrap; gap:.7rem; }
+  .btn-buy { border-radius:10px; padding:.65rem 1.2rem; }
+
+  .featured { background:#FFF5EC; }
+  .featured-grid { max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .featured-img { background:#FBE9DA; border-radius:24px; padding:2rem; display:flex; justify-content:center; }
+  .featured-img img { width:min(340px,100%); border-radius:10px; box-shadow:0 24px 50px rgba(58,37,24,.25); }
+  .featured-price { font-family:'Noto Serif',serif; font-size:1.8rem; color:var(--espresso); margin:1rem 0; }
+  .featured ul { list-style:none; margin:1rem 0 1.6rem; }
+  .featured li { padding:.45rem 0; border-bottom:1px solid #F0DCC8; font-size:.88rem; color:var(--text-soft); }
+  .featured li::before { content:'—'; color:var(--amber-dk); margin-left:.6rem; }
+  @media (max-width:768px){ .hero-grid,.featured-grid{grid-template-columns:1fr; gap:2.5rem;} .hero{padding-top:9rem;} .hero-stage{order:-1;} }
 </style>
 </head>
 <body>
+
+<div class="announce">جديد: Rse Diaries و My Little Journey with Rse · 5 دولارات · تسليم فوري <a href="#products">تسوّق الآن</a></div>
 
 <!-- NAV -->
 <nav>
@@ -395,14 +445,22 @@
 
 <!-- HERO -->
 <section class="hero">
-  <span class="hero-eyebrow">A World of My Own</span>
-  <h1>NOOR<em>VERSE</em></h1>
-  <div class="hero-rule"></div>
-  <p class="hero-tagline">Imagine · Learn · Create · Become</p>
-  <p class="hero-desc">منتجات رقمية أصيلة صُمِّمت لمن يريد أن يبدأ — قوالب وأدوات من رحلة حقيقية.</p>
-  <div class="hero-cta">
-    <a href="#products" class="btn-dark">تصفح المنتجات</a>
-    <a href="#about" class="btn-ghost">تعرّف علينا</a>
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow">A World of My Own</span>
+      <h1>NOOR<em>VERSE</em></h1>
+      <div class="hero-rule" style="margin:1.4rem 0;"></div>
+      <p class="hero-tagline">Imagine · Learn · Create · Become</p>
+      <p class="hero-desc">منتجات رقمية أصيلة صُمِّمت لمن يريد أن يبدأ — قوالب وأدوات من رحلة حقيقية.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-dark">تصفح المنتجات</a>
+        <a href="#about" class="btn-ghost">تعرّف علينا</a>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <img src="assets/rse-diaries.jpg" alt="Rse Diaries — My Journey Starts Here">
+      <div class="hero-chip"><b>Rse Diaries</b><br>5 دولارات · PDF</div>
+    </div>
   </div>
 </section>
 
@@ -419,7 +477,7 @@
         <p>الهوية الإبداعية المعتمدة هي جوهر كل شيء هنا: بصرياً، لغوياً، وقيمياً.</p>
         <a href="https://instagram.com/nanasife" target="_blank" class="btn-ghost" style="margin-top:1.5rem; display:inline-block">↗ تابعنا على Instagram</a>
       </div>
-      <div class="rse-box">
+      <div class="rse-box" style="background:url(assets/rse-character.jpg) center/cover no-repeat">
         <span class="rse-label">الشخصية الرسمية · Rse</span>
       </div>
     </div>
@@ -453,7 +511,7 @@
       <!-- Product: Annual Review (006) -->
       <div class="card">
         <div class="card-img">
-          <span class="card-emoji">🗂</span>
+          <img src="assets/scene-006.jpg" alt="مراجعة العام" loading="lazy">
           <span class="card-tag tag-main">الإصدار الأول</span>
         </div>
         <div class="card-body">
@@ -480,7 +538,7 @@
       <!-- Product: My Journey journal -->
       <div class="card">
         <div class="card-img">
-          <span class="card-emoji">📓</span>
+          <img src="assets/scene-007.jpg" alt="رحلتي" loading="lazy">
           <span class="card-tag tag-main">جديد</span>
         </div>
         <div class="card-body">
@@ -507,7 +565,7 @@
       <!-- Product: Rse Diaries (002) -->
       <div class="card">
         <div class="card-img">
-          <span class="card-emoji">✨</span>
+          <img src="assets/scene-002.jpg" alt="Rse Diaries" loading="lazy">
           <span class="card-tag tag-main">جديد</span>
         </div>
         <div class="card-body">
@@ -534,7 +592,7 @@
       <!-- Product: My Little Journey with Rse (003) -->
       <div class="card">
         <div class="card-img">
-          <span class="card-emoji">🎨</span>
+          <img src="assets/scene-003.jpg" alt="My Little Journey with Rse" loading="lazy">
           <span class="card-tag tag-main">جديد</span>
         </div>
         <div class="card-body">
@@ -561,9 +619,8 @@
       <!-- Product: My Life Organizer -->
       <div class="card">
         <div class="card-img">
-          <span class="card-emoji">🗓</span>
-          <span class="card-tag tag-main">جديد</span>
-        </div>
+          <img src="assets/scene-004.jpg" alt="My Life Organizer" loading="lazy">
+          </div>
         <div class="card-body">
           <h3 class="card-title">My Life Organizer</h3>
           <p class="card-sub">Notion Life Planner · قالب Notion لتنظيم حياتك</p>
@@ -588,9 +645,8 @@
       <!-- Product: Your Story -->
       <div class="card">
         <div class="card-img">
-          <span class="card-emoji">📖</span>
-          <span class="card-tag tag-main">جديد</span>
-        </div>
+          <img src="assets/scene-005.jpg" alt="Your Story" loading="lazy">
+          </div>
         <div class="card-body">
           <h3 class="card-title">Your Story</h3>
           <p class="card-sub">Canva Instagram Template · قالب انستجرام قابل للتعديل</p>
@@ -612,6 +668,26 @@
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="s featured" id="featured">
+  <div class="featured-grid">
+    <div class="featured-img"><img src="assets/rse-diaries.jpg" alt="Rse Diaries — My Journey Starts Here" loading="lazy"></div>
+    <div>
+      <span class="s-label">المنتج المميز</span>
+      <h2 class="s-title">Rse Diaries<br>My Journey Starts Here</h2>
+      <div class="s-rule"></div>
+      <p style="font-size:.95rem;color:var(--text-soft);line-height:2.1;">دفتر يوميات للطباعة بغلاف جميل وأربع صفحات كتابة قابلة للاستخدام المتكرر، لتوثيق ذكرياتك اليومية وانتصاراتك الصغيرة وما تعلمته وأفكارك.</p>
+      <ul>
+        <li>5 صفحات في ملف PDF واحد</li>
+        <li>ذكريات يومية · انتصارات صغيرة · ما تعلمته · أفكاري</li>
+        <li>تحميل فوري بعد الدفع</li>
+      </ul>
+      <div class="featured-price">5 دولارات</div>
+      <a href="https://payhip.com/b/23oWq" class="btn-buy" target="_blank" rel="noopener">اشتري الآن</a>
     </div>
   </div>
 </section>
