@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <title>NOORVERSE — A World of My Own</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -395,6 +396,10 @@
   .hero .btn-dark:hover { background:#e9bd8c; }
   .hero .btn-ghost { border-color:rgba(255,255,255,.35); color:#fff; }
   .hero .btn-ghost:hover { border-color:var(--amber); color:var(--amber); }
+
+  .nav-logo { display:flex; align-items:center; gap:.6rem; }
+  .nav-mark { width:34px; height:34px; border-radius:50%; object-fit:cover; background:#2b2b2b; }
+  .hero-logo { display:block; width:min(340px,80%); margin:0 0 1.6rem auto; -webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 55%,transparent 100%); mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 55%,transparent 100%); }
   .hero-stage { position:relative; display:flex; justify-content:center; }
   .hero-stage::before { content:''; position:absolute; bottom:-18px; width:78%; height:46px; background:rgba(243,201,165,.9); border-radius:50%; filter:blur(1px); }
   .hero-stage img { position:relative; width:min(300px,70%); border-radius:10px; box-shadow:0 30px 60px rgba(0,0,0,.45); transform:rotate(-3deg); }
@@ -441,7 +446,7 @@
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">NOORVERSE</div>
+  <div class="nav-logo"><img src="assets/logo-mark.png" alt="" class="nav-mark">NOORVERSE</div>
   <ul class="nav-links">
     <li><a href="#about">عن المتجر</a></li>
     <li><a href="#products">المنتجات</a></li>
