@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <title>NOORVERSE — A World of My Own</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -172,7 +173,7 @@
     position:relative; overflow:hidden;
   }
   .rse-box::after {
-    content: 'Rse';
+    content: '';
     font-family: 'Noto Serif', serif;
     font-size: 5rem; font-style:italic;
     color: rgba(58,37,24,0.06);
@@ -376,13 +377,85 @@
     .platform-banner { flex-direction:column; }
     .s { padding: 4.5rem 1.5rem; }
   }
+
+  /* ── REFERENCE-INSPIRED STORE LAYOUT (announce bar, dark hero, image cards, featured) ── */
+  .announce { position:fixed; top:0; width:100%; z-index:101; height:34px; background:#F3C9A5; color:var(--espresso);
+    display:flex; align-items:center; justify-content:center; gap:.8rem; font-size:.72rem; letter-spacing:.04em; }
+  .announce a { color:var(--espresso); font-weight:600; text-decoration:underline; }
+  nav { top:34px; }
+  .hero { min-height:auto; display:block; text-align:right; padding:11rem 2rem 6rem; background:var(--espresso); color:#fff; }
+  .hero::before { background: radial-gradient(ellipse at 25% 40%, rgba(219,168,114,.22) 0%, transparent 55%); }
+  .hero-grid { position:relative; max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1.1fr .9fr; gap:4rem; align-items:center; }
+  .hero h1 { color:#fff; font-size:clamp(2.6rem,6.5vw,5rem); letter-spacing:.05em; }
+  .hero h1 em { color:var(--amber); }
+  .hero-eyebrow { color:var(--amber); }
+  .hero-tagline { color:rgba(255,255,255,.55); }
+  .hero-desc { margin:0 0 2.2rem; color:rgba(255,255,255,.78); max-width:460px; }
+  .hero-cta { justify-content:flex-start; }
+  .hero .btn-dark { background:var(--amber); color:var(--espresso); font-weight:600; }
+  .hero .btn-dark:hover { background:#e9bd8c; }
+  .hero .btn-ghost { border-color:rgba(255,255,255,.35); color:#fff; }
+  .hero .btn-ghost:hover { border-color:var(--amber); color:var(--amber); }
+
+  .nav-logo { display:flex; align-items:center; gap:.6rem; }
+  .nav-mark { width:34px; height:34px; border-radius:50%; object-fit:cover; background:#2b2b2b; }
+  .hero-logo { display:block; width:min(340px,80%); margin:0 0 1.6rem auto; -webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 55%,transparent 100%); mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 55%,transparent 100%); }
+  .hero-stage { position:relative; display:flex; justify-content:center; }
+  .hero-stage::before { content:''; position:absolute; bottom:-18px; width:78%; height:46px; background:rgba(243,201,165,.9); border-radius:50%; filter:blur(1px); }
+  .hero-stage img { position:relative; width:min(300px,70%); border-radius:10px; box-shadow:0 30px 60px rgba(0,0,0,.45); transform:rotate(-3deg); }
+
+  .hero-stage { flex-direction:column; align-items:center; }
+  .hero-slides { position:relative; width:min(300px,70%); aspect-ratio:3/4.1; }
+  .hero-slide { position:absolute; inset:0; opacity:0; transform:translateX(24px) rotate(-3deg) scale(.96); transition:opacity .7s ease, transform .7s ease; pointer-events:none; display:flex; align-items:center; justify-content:center; }
+  .hero-slide.on { opacity:1; transform:rotate(-3deg); pointer-events:auto; }
+  .hero-slide img { width:100%; max-height:100%; object-fit:contain; transform:none; }
+  .hero-dots { position:relative; display:flex; gap:.5rem; margin-top:2.2rem; }
+  .hero-dots button { width:9px; height:9px; border-radius:50%; border:none; background:rgba(255,255,255,.3); padding:0; cursor:pointer; transition:all .3s; }
+  .hero-dots button.on { background:var(--amber); width:26px; border-radius:6px; }
+  .hero-chip { position:absolute; bottom:14px; right:6%; background:#fff; color:var(--espresso); border-radius:12px; padding:.55rem .9rem; font-size:.7rem; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  .hero-chip b { color:var(--amber-dk); }
+
+  .products-grid { gap:1.4rem; background:transparent; border:none; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  @media (min-width:960px){ .products-grid { grid-template-columns:repeat(3,1fr); } }
+  .card { border:1px solid var(--border); border-radius:20px; overflow:hidden; background:#fff; }
+  .card-img { aspect-ratio:4/5; background:#FBE9DA; border-bottom:none; margin:.9rem .9rem 0; border-radius:14px; overflow:hidden; }
+  .card-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card-tag { top:.7rem; right:.7rem; border-radius:20px; }
+  .card-body { padding:1.1rem 1.3rem 1.4rem; }
+  .card-title { font-size:1.08rem; }
+  .card-sub { margin-bottom:.5rem; }
+  .card-desc { font-size:.8rem; line-height:1.9; margin-bottom:1rem; }
+  .card-inc, .card-list { display:none; }
+  .card-foot { border-top:none; padding-top:0; flex-wrap:wrap; gap:.7rem; }
+  .btn-buy { border-radius:10px; padding:.65rem 1.2rem; }
+
+  .featured { background:#FFF5EC; }
+
+  .featured-grid { transition:opacity .25s; }
+  .featured-tabs { max-width:1080px; margin:0 auto 2.5rem; display:grid; grid-template-columns:repeat(6,1fr); gap:.8rem; }
+  .ft { background:#fff; border:2px solid transparent; border-radius:14px; padding:.6rem; cursor:pointer; text-align:center; font-family:inherit; transition:all .25s; }
+  .ft img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:8px; display:block; }
+  .ft span { display:block; margin-top:.5rem; font-size:.72rem; color:var(--espresso); line-height:1.5; }
+  .ft b { display:block; color:var(--amber-dk); font-weight:600; }
+  .ft.on { border-color:var(--amber-dk); box-shadow:0 8px 22px rgba(120,70,20,.18); }
+  @media (max-width:768px){ .featured-tabs { grid-template-columns:repeat(3,1fr); } }
+  .featured-grid { max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .featured-img { background:#FBE9DA; border-radius:24px; padding:2rem; display:flex; justify-content:center; }
+  .featured-img img { width:min(340px,100%); border-radius:10px; box-shadow:0 24px 50px rgba(58,37,24,.25); }
+  .featured-price { font-family:'Noto Serif',serif; font-size:1.8rem; color:var(--espresso); margin:1rem 0; }
+  .featured ul { list-style:none; margin:1rem 0 1.6rem; }
+  .featured li { padding:.45rem 0; border-bottom:1px solid #F0DCC8; font-size:.88rem; color:var(--text-soft); }
+  .featured li::before { content:'—'; color:var(--amber-dk); margin-left:.6rem; }
+  @media (max-width:768px){ .hero-grid,.featured-grid{grid-template-columns:1fr; gap:2.5rem;} .hero{padding-top:9rem;} .hero-stage{order:-1;} }
 </style>
 </head>
 <body>
 
+<div class="announce">جديد: Rse Diaries و My Little Journey with Rse · 5 دولارات · تسليم فوري <a href="#products">تسوّق الآن</a></div>
+
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">NOORVERSE</div>
+  <div class="nav-logo"><img src="assets/logo-mark.png" alt="" class="nav-mark">NOORVERSE</div>
   <ul class="nav-links">
     <li><a href="#about">عن المتجر</a></li>
     <li><a href="#products">المنتجات</a></li>
@@ -395,14 +468,30 @@
 
 <!-- HERO -->
 <section class="hero">
-  <span class="hero-eyebrow">A World of My Own</span>
-  <h1>NOOR<em>VERSE</em></h1>
-  <div class="hero-rule"></div>
-  <p class="hero-tagline">Imagine · Learn · Create · Become</p>
-  <p class="hero-desc">منتجات رقمية أصيلة صُمِّمت لمن يريد أن يبدأ — قوالب وأدوات من رحلة حقيقية.</p>
-  <div class="hero-cta">
-    <a href="#products" class="btn-dark">تصفح المنتجات</a>
-    <a href="#about" class="btn-ghost">تعرّف علينا</a>
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow">A World of My Own</span>
+      <h1>NOOR<em>VERSE</em></h1>
+      <div class="hero-rule" style="margin:1.4rem 0;"></div>
+      <p class="hero-tagline">Imagine · Learn · Create · Become</p>
+      <p class="hero-desc">منتجات رقمية أصيلة صُمِّمت لمن يريد أن يبدأ — قوالب وأدوات من رحلة حقيقية.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-dark">تصفح المنتجات</a>
+        <a href="#about" class="btn-ghost">تعرّف علينا</a>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <div class="hero-slides">
+        <a class="hero-slide on" href="https://payhip.com/b/23oWq" target="_blank" rel="noopener" data-t="Rse Diaries" data-s="دفتر يوميات · PDF"><img src="assets/rse-diaries.jpg" alt="Rse Diaries"></a>
+        <a class="hero-slide" href="https://payhip.com/b/3pCQL" target="_blank" rel="noopener" data-t="My Little Journey with Rse" data-s="كتاب تلوين ونشاط · PDF"><img src="assets/my-little-journey.jpg" alt="My Little Journey with Rse" loading="lazy"></a>
+        <a class="hero-slide" href="https://payhip.com/b/OCjEl" target="_blank" rel="noopener" data-t="My Life Organizer" data-s="قالب Notion"><img src="assets/cover-004.jpg" alt="My Life Organizer" loading="lazy"></a>
+        <a class="hero-slide" href="https://payhip.com/b/isMv3" target="_blank" rel="noopener" data-t="Your Story" data-s="قالب Canva"><img src="assets/cover-005.jpg" alt="Your Story" loading="lazy"></a>
+        <a class="hero-slide" href="https://payhip.com/b/rjvlT" target="_blank" rel="noopener" data-t="مراجعة العام" data-s="دفتر للطباعة · PDF"><img src="assets/annual-review.jpg" alt="مراجعة العام" loading="lazy"></a>
+        <a class="hero-slide" href="https://payhip.com/b/vRmiW" target="_blank" rel="noopener" data-t="رحلتي" data-s="دفتر يوميات · PDF"><img src="assets/my-journey-journal.jpg" alt="رحلتي" loading="lazy"></a>
+      </div>
+      <div class="hero-chip"><b id="hc-t">Rse Diaries</b><br><span id="hc-s">دفتر يوميات · PDF</span> · 5 دولارات</div>
+      <div class="hero-dots"><button aria-label="منتج 1" class="on"></button><button aria-label="منتج 2"></button><button aria-label="منتج 3"></button><button aria-label="منتج 4"></button><button aria-label="منتج 5"></button><button aria-label="منتج 6"></button></div>
+    </div>
   </div>
 </section>
 
@@ -412,15 +501,14 @@
     <div class="about-grid">
       <div class="about-text">
         <span class="s-label">عن NOORVERSE</span>
-        <h2 class="s-title">عالم نابع من<br>رحلة حقيقية</h2>
+        <h2 class="s-title">NOORVERSE هي تجسيد حقيقي<br>لرحلة نجاح Rse</h2>
         <div class="s-rule"></div>
-        <p>NOORVERSE ليست مجرد متجر — هي سجل حي لرحلة مؤسسِّتها، تتحول فيه كل تجربة إلى أدوات يستفيد منها الآخرون.</p>
-        <p>كل منتج هنا نابع من لحظة عاشتها Rse وقرّرت توثيقها وتحويلها إلى قالب — يساعدك أنت على البدء بطريقتك.</p>
-        <p>الهوية الإبداعية المعتمدة هي جوهر كل شيء هنا: بصرياً، لغوياً، وقيمياً.</p>
-        <a href="https://instagram.com/nanasife" target="_blank" class="btn-ghost" style="margin-top:1.5rem; display:inline-block">↗ تابعنا على Instagram</a>
+        <p>نؤمن بأن الخطوة الأولى نحو تحقيق الأهداف الكبيرة تبدأ بتوثيق رحلتك الخاصة، وتقدير انتصاراتك الصغيرة، وإدراك قيمة كل خطوة تخطوها نحو مستقبلك.</p>
+        <p>هدفنا في NOORVERSE هو تطوير منتجات رقمية تساعدك على توثيق رحلتك، ومتابعة تقدمك، وصناعة قصة نجاحك الخاصة.</p>
+        <p dir="ltr" style="text-align:right; font-style:italic; letter-spacing:.08em; color:var(--amber-dk)">Imagine. Learn. Create. Become.</p>
+        <a href="https://www.instagram.com/nanasife/" target="_blank" rel="noopener" class="btn-ghost" style="margin-top:1.5rem; display:inline-block">تابعوا رحلة NOORVERSE عبر حسابنا الرسمي على Instagram ↗</a>
       </div>
-      <div class="rse-box">
-        <span class="rse-label">الشخصية الرسمية · Rse</span>
+      <div class="rse-box" style="background:#2a2a2c url(assets/logo-about.jpg) center/cover no-repeat">
       </div>
     </div>
   </div>
@@ -438,17 +526,9 @@
     <div class="platform-banner">
       <div class="platform-info">
         <h3>الدفع والتسليم عبر Payhip</h3>
-        <p>منصة مجانية · تسليم فوري تلقائي · بطاقة + مدى + Apple Pay</p>
+        <p>دفع آمن · تسليم فوري تلقائي بعد الدفع</p>
       </div>
       <div class="platform-fees">
-        <div class="fee-item">
-          <span class="fee-num">5%</span>
-          <span class="fee-label">عمولة المنصة</span>
-        </div>
-        <div class="fee-item">
-          <span class="fee-num">0 ريال</span>
-          <span class="fee-label">اشتراك شهري</span>
-        </div>
         <div class="fee-item">
           <span class="fee-num">فوري</span>
           <span class="fee-label">التسليم</span>
@@ -458,81 +538,162 @@
 
     <div class="products-grid">
 
-      <!-- Product 1 -->
+      <!-- Product: Annual Review (006) -->
       <div class="card">
         <div class="card-img">
-          <span class="card-emoji">📖</span>
+          <img src="assets/scene-006.jpg" alt="مراجعة العام" loading="lazy">
           <span class="card-tag tag-main">الإصدار الأول</span>
         </div>
         <div class="card-body">
-          <h3 class="card-title">احكي رحلتك</h3>
-          <p class="card-sub">قالب توثيق الرحلة الشخصية · V03</p>
-          <p class="card-desc">قالب رقمي متكامل لتوثيق رحلتك الشخصية، تنظيم أفكارك، وبناء سردية خاصة بك — مهما كانت مرحلتك.</p>
+          <h3 class="card-title">مراجعة العام</h3>
+          <p class="card-sub">Annual Review · مراجعة سنوية قابلة للطباعة</p>
+          <p class="card-desc">مراجعة سنوية من 6 صفحات لتوثيق انتصاراتك ودروسك وامتنانك وأهداف عامك القادم.</p>
           <p class="card-inc">يتضمن</p>
           <ul class="card-list">
-            <li>قالب PDF تفاعلي للتوثيق</li>
-            <li>دليل استخدام بالعربية</li>
-            <li>أقسام: البداية، التحوّل، الدروس</li>
-            <li>صفحات مفتوحة للكتابة الحرة</li>
+            <li>الانتصارات الصغيرة</li>
+            <li>الدروس والتحديات</li>
+            <li>الامتنان</li>
+            <li>أهداف العام القادم</li>
           </ul>
           <div class="card-foot">
             <div>
-              <div class="card-price">39 ريال</div>
+              <div class="card-price">5 دولار</div>
               <div class="card-price-note">تسليم فوري بعد الدفع</div>
             </div>
-            <a href="https://payhip.com/b/23oWq" class="btn-buy" target="_blank">اشتري الآن</a>
+            <a href="https://payhip.com/b/rjvlT" class="btn-buy" target="_blank" rel="noopener">اشتري الآن</a>
           </div>
         </div>
       </div>
 
-      <!-- Product 2 -->
+      <!-- Product: My Journey journal -->
       <div class="card">
-        <div class="card-img" style="background:#F7F7F7">
-          <span class="card-emoji">🗂</span>
-          <span class="card-tag tag-soon">قريباً</span>
+        <div class="card-img">
+          <img src="assets/scene-007.jpg" alt="رحلتي" loading="lazy">
+          <span class="card-tag tag-main">جديد</span>
         </div>
         <div class="card-body">
-          <h3 class="card-title">My Year in Pages</h3>
-          <p class="card-sub">قالب المراجعة السنوية</p>
-          <p class="card-desc">راجع عامك بعمق — ماذا حققت، ماذا تعلمت، وإلى أين تتجه. قالب بصري للتأمل والتخطيط.</p>
+          <h3 class="card-title">رحلتي</h3>
+          <p class="card-sub">My Journey · دفتر يوميات عربي للطباعة</p>
+          <p class="card-desc">دفتر هادئ من 10 صفحات لتكتبي فيه يومك ومشاعرك وأحلامك بخط يدك.</p>
           <p class="card-inc">يتضمن</p>
           <ul class="card-list">
-            <li>مراجعة 12 شهراً</li>
-            <li>أهداف السنة الجديدة</li>
-            <li>كلمة السنة وقصّتها</li>
+            <li>امتنان ورسالة إلى نفسي</li>
+            <li>أحلامي وخطواتي القادمة</li>
+            <li>مراجعة الشهر وقصة اليوم</li>
+            <li>ذكرى مع صورة ومشاعري</li>
           </ul>
           <div class="card-foot">
             <div>
-              <div class="card-price" style="font-size:1rem; color:var(--text-mute);">قريباً</div>
-              <div class="card-price-note">سيُعلَن السعر</div>
+              <div class="card-price">5 دولار</div>
+              <div class="card-price-note">تسليم فوري بعد الدفع</div>
             </div>
-            <span class="btn-soon">أُخبرني</span>
+            <a href="https://payhip.com/b/vRmiW" class="btn-buy" target="_blank" rel="noopener">اشتري الآن</a>
           </div>
         </div>
       </div>
 
-      <!-- Product 3 -->
+      <!-- Product: Rse Diaries (002) -->
       <div class="card">
-        <div class="card-img" style="background:#F4F6F8">
-          <span class="card-emoji">✦</span>
-          <span class="card-tag tag-soon">قريباً</span>
+        <div class="card-img">
+          <img src="assets/scene-002.jpg" alt="Rse Diaries" loading="lazy">
+          <span class="card-tag tag-main">جديد</span>
         </div>
         <div class="card-body">
-          <h3 class="card-title">The Creative Log</h3>
-          <p class="card-sub">مفكرة الإبداع اليومية</p>
-          <p class="card-desc">أداة يومية لمن يبني مشروعه الإبداعي — توثيق الأفكار، متابعة التقدم، والحفاظ على الزخم.</p>
+          <h3 class="card-title">Rse Diaries</h3>
+          <p class="card-sub">My Journey Starts Here · دفتر يوميات PDF</p>
+          <p class="card-desc">دفتر من 5 صفحات بغلاف وأربع صفحات كتابة قابلة للاستخدام المتكرر لذكرياتك اليومية وأفكارك.</p>
           <p class="card-inc">يتضمن</p>
           <ul class="card-list">
-            <li>يوميات أسبوعية منظمة</li>
-            <li>متتبع الأهداف الإبداعية</li>
-            <li>مساحة reflection شهرية</li>
+            <li>غلاف Rse Diaries</li>
+            <li>انتصاراتي الصغيرة</li>
+            <li>ما تعلمته</li>
+            <li>أفكاري</li>
           </ul>
           <div class="card-foot">
             <div>
-              <div class="card-price" style="font-size:1rem; color:var(--text-mute);">قريباً</div>
-              <div class="card-price-note">سيُعلَن السعر</div>
+              <div class="card-price">5 دولار</div>
+              <div class="card-price-note">تسليم فوري بعد الدفع</div>
             </div>
-            <span class="btn-soon">أُخبرني</span>
+            <a href="https://payhip.com/b/23oWq" class="btn-buy" target="_blank" rel="noopener">اشتري الآن</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product: My Little Journey with Rse (003) -->
+      <div class="card">
+        <div class="card-img">
+          <img src="assets/scene-003.jpg" alt="My Little Journey with Rse" loading="lazy">
+          <span class="card-tag tag-main">جديد</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">My Little Journey with Rse</h3>
+          <p class="card-sub">كتاب تلوين ونشاطات للأطفال · 20 صفحة (إنجليزي)</p>
+          <p class="card-desc">كتاب تلوين ونشاطات قابل للطباعة مع Rse: تلوين ورسم وأسئلة تأمل وشهادة مستكشف.</p>
+          <p class="card-inc">يتضمن</p>
+          <ul class="card-list">
+            <li>صفحات تلوين</li>
+            <li>رسم وكتابة</li>
+            <li>أسئلة تأمل</li>
+            <li>شهادة مستكشف</li>
+          </ul>
+          <div class="card-foot">
+            <div>
+              <div class="card-price">5 دولار</div>
+              <div class="card-price-note">تسليم فوري بعد الدفع</div>
+            </div>
+            <a href="https://payhip.com/b/3pCQL" class="btn-buy" target="_blank" rel="noopener">اشتري الآن</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product: My Life Organizer -->
+      <div class="card">
+        <div class="card-img">
+          <img src="assets/scene-004.jpg" alt="My Life Organizer" loading="lazy">
+          </div>
+        <div class="card-body">
+          <h3 class="card-title">My Life Organizer</h3>
+          <p class="card-sub">Notion Life Planner · قالب Notion لتنظيم حياتك</p>
+          <p class="card-desc">مساحة واحدة هادئة للمهام والأهداف والعادات والمراجعة الأسبوعية، تنسخينها إلى حساب Notion الخاص بك وتعدلينها كما تحبين.</p>
+          <p class="card-inc">يتضمن</p>
+          <ul class="card-list">
+            <li>المهام بالأولوية وتاريخ الاستحقاق</li>
+            <li>الأهداف ومتابعة التقدم</li>
+            <li>متابعة العادات</li>
+            <li>مراجعة أسبوعية</li>
+          </ul>
+          <div class="card-foot">
+            <div>
+              <div class="card-price">5 دولار</div>
+              <div class="card-price-note">تسليم فوري بعد الدفع</div>
+            </div>
+            <a href="https://payhip.com/b/OCjEl" class="btn-buy" target="_blank" rel="noopener">اشتري الآن</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product: Your Story -->
+      <div class="card">
+        <div class="card-img">
+          <img src="assets/scene-005.jpg" alt="Your Story" loading="lazy">
+          </div>
+        <div class="card-body">
+          <h3 class="card-title">Your Story</h3>
+          <p class="card-sub">Canva Instagram Template · قالب انستجرام قابل للتعديل</p>
+          <p class="card-desc">قالب Canva من 4 صفحات لسرد قصتك على انستجرام: مقدمة، أحداث، وخاتمة، تضيفين صورك وكلماتك وتصبح قصتك أنت.</p>
+          <p class="card-inc">يتضمن</p>
+          <ul class="card-list">
+            <li>Your Story · غلاف</li>
+            <li>Introduction · مقدمة</li>
+            <li>Events · أحداث</li>
+            <li>Ending · خاتمة</li>
+          </ul>
+          <div class="card-foot">
+            <div>
+              <div class="card-price">5 دولار</div>
+              <div class="card-price-note">تسليم فوري بعد الدفع</div>
+            </div>
+            <a href="https://payhip.com/b/isMv3" class="btn-buy" target="_blank" rel="noopener">اشتري الآن</a>
           </div>
         </div>
       </div>
@@ -540,6 +701,30 @@
     </div>
   </div>
 </section>
+
+<!-- FEATURED -->
+<section class="s featured" id="featured">
+  <div class="s-inner" style="text-align:center;margin-bottom:2.5rem"><span class="s-label">المنتجات</span><h2 class="s-title">كل المنتجات بسعر 5 دولارات</h2></div>
+  <div class="featured-tabs"><button class="ft on" data-i="0"><img src="assets/rse-diaries.jpg" alt="Rse Diaries" loading="lazy"><span>Rse Diaries<b>5 دولارات</b></span></button><button class="ft" data-i="1"><img src="assets/my-little-journey.jpg" alt="My Little Journey with Rse" loading="lazy"><span>My Little Journey with Rse<b>5 دولارات</b></span></button><button class="ft" data-i="2"><img src="assets/cover-004.jpg" alt="My Life Organizer" loading="lazy"><span>My Life Organizer<b>5 دولارات</b></span></button><button class="ft" data-i="3"><img src="assets/cover-005.jpg" alt="Your Story" loading="lazy"><span>Your Story<b>5 دولارات</b></span></button><button class="ft" data-i="4"><img src="assets/annual-review.jpg" alt="Annual Review" loading="lazy"><span>Annual Review<b>5 دولارات</b></span></button><button class="ft" data-i="5"><img src="assets/my-journey-journal.jpg" alt="My Journey" loading="lazy"><span>My Journey<b>5 دولارات</b></span></button></div>
+  <div class="featured-grid">
+    <div class="featured-img"><img id="f-img" src="assets/rse-diaries.jpg" alt="Rse Diaries"></div>
+    <div>
+      <h2 class="s-title" id="f-name"></h2>
+      <div class="s-rule"></div>
+      <p id="f-desc" style="font-size:.95rem;color:var(--text-soft);line-height:2.1;"></p>
+      <ul id="f-list"></ul>
+      <div class="featured-price">5 دولارات</div>
+      <a id="f-buy" href="#" class="btn-buy" target="_blank" rel="noopener">اشتري الآن</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var P=[{"id": "002", "img": "assets/rse-diaries.jpg", "name": "Rse Diaries", "sub": "My Journey Starts Here", "desc": "دفتر يوميات للطباعة بغلاف جميل وأربع صفحات كتابة قابلة للاستخدام المتكرر، لتوثيق ذكرياتك اليومية وانتصاراتك الصغيرة وما تعلمته وأفكارك.", "li": ["5 صفحات في ملف PDF واحد", "ذكريات يومية · انتصارات صغيرة · ما تعلمته · أفكاري", "تحميل فوري بعد الدفع"], "link": "https://payhip.com/b/23oWq"}, {"id": "003", "img": "assets/my-little-journey.jpg", "name": "My Little Journey with Rse", "sub": "كتاب تلوين ونشاط للأطفال", "desc": "كتاب من 20 صفحة قابلة للطباعة بالإنجليزية: تلوين ورسم وأسئلة تأمل وشهادة مستكشف.", "li": ["20 صفحة في ملف PDF", "تلوين · رسم · كتابة · استكشاف", "تحميل فوري بعد الدفع"], "link": "https://payhip.com/b/3pCQL"}, {"id": "004", "img": "assets/cover-004.jpg", "name": "My Life Organizer", "sub": "قالب Notion لتنظيم حياتك", "desc": "مساحة واحدة هادئة للمهام والأهداف والعادات والمراجعة الأسبوعية، تنسخينها إلى حساب Notion الخاص بك وتعدلينها كما تحبين.", "li": ["المهام بالأولوية وتاريخ الاستحقاق", "الأهداف ومتابعة التقدم · متابعة العادات", "رابط النسخ في ملف PDF بعد الدفع"], "link": "https://payhip.com/b/OCjEl"}, {"id": "005", "img": "assets/cover-005.jpg", "name": "Your Story", "sub": "قالب انستجرام قابل للتعديل على Canva", "desc": "قالب Canva من 4 صفحات لسرد قصتك على انستجرام: مقدمة، أحداث، وخاتمة. تضيفين صورك وكلماتك وتصبح قصتك أنت.", "li": ["4 صفحات: Your Story · Introduction · Events · Ending", "تعديل كامل على Canva (حساب مجاني يكفي)", "رابط النسخ في ملف PDF بعد الدفع"], "link": "https://payhip.com/b/isMv3"}, {"id": "006", "img": "assets/annual-review.jpg", "name": "Annual Review", "sub": "مراجعة العام", "desc": "مراجعة سنوية من 6 صفحات لتوثيق انتصاراتك ودروسك وامتنانك وأهداف عامك القادم.", "li": ["6 صفحات عربية للطباعة", "انتصارات · دروس · امتنان · أهداف", "تحميل فوري بعد الدفع"], "link": "https://payhip.com/b/rjvlT"}, {"id": "007", "img": "assets/my-journey-journal.jpg", "name": "My Journey", "sub": "رحلتي", "desc": "دفتر هادئ من 10 صفحات لتكتبي فيه يومك ومشاعرك وأحلامك بخط يدك.", "li": ["10 صفحات عربي وإنجليزي", "امتنان · أحلام · مراجعة الشهر", "تحميل فوري بعد الدفع"], "link": "https://payhip.com/b/vRmiW"}];var tabs=document.querySelectorAll('.ft'),i=0,timer,box=document.querySelector('.featured-grid');
+function show(n){i=n;var p=P[n];tabs.forEach(function(t,k){t.classList.toggle('on',k===n)});box.style.opacity=0;setTimeout(function(){document.getElementById('f-img').src=p.img;document.getElementById('f-img').alt=p.name;document.getElementById('f-name').innerHTML=p.name+'<br>'+p.sub;document.getElementById('f-desc').textContent=p.desc;document.getElementById('f-list').innerHTML=p.li.map(function(x){return '<li>'+x+'</li>'}).join('');document.getElementById('f-buy').href=p.link;box.style.opacity=1;},180);}
+function start(){timer=setInterval(function(){show((i+1)%P.length)},6000)}
+tabs.forEach(function(t){t.addEventListener('click',function(){clearInterval(timer);show(+t.dataset.i);start()})});
+show(0);start();})();
+</script>
 
 <!-- HOW IT WORKS -->
 <section class="s" id="how">
@@ -556,7 +741,7 @@
       <div class="step">
         <div class="step-n">02</div>
         <div class="step-t">ادفع بأمان</div>
-        <div class="step-d">دفع آمن عبر بطاقة ائتمانية أو مدى أو Apple Pay عبر Payhip.</div>
+        <div class="step-d">دفع آمن عبر بوابة Payhip، وبوسائل الدفع المتاحة عند الشراء.</div>
       </div>
       <div class="step">
         <div class="step-n">03</div>
@@ -613,7 +798,7 @@
       <h3>ترخيص المنتجات</h3>
       <p>جميع المنتجات مرخصة للاستخدام الشخصي فقط. لا يُسمح بإعادة البيع، التوزيع، أو تعديل المحتوى لأغراض تجارية دون إذن كتابي مسبق من NOORVERSE.</p>
       <h3>سياسة الخصوصية</h3>
-      <p>نجمع فقط البيانات الضرورية لإتمام عملية الشراء (البريد الإلكتروني، بيانات الدفع). لا نشارك بياناتك مع أطراف ثالثة. بياناتك محمية وفق سياسة Payhip.</p>
+      <p>نجمع فقط البيانات الضرورية لإتمام عملية الشراء (البريد الإلكتروني، بيانات الدفع). لا نشارك بياناتك مع أطراف ثالثة. بياناتك محمية وفق سياسة الخصوصية في Payhip.</p>
       <h3>سياسة الاسترداد</h3>
       <p>المنتجات الرقمية غير قابلة للاسترداد بعد تحميلها. في حال وجود خلل تقني موثَّق يُدرس الطلب بشكل فردي خلال 48 ساعة. تواصل عبر <a href="https://instagram.com/nanasife" target="_blank" style="color:var(--amber-dk)">@nanasife</a>.</p>
       <h3>حدود المسؤولية</h3>
@@ -633,5 +818,12 @@
   <div class="foot-copy">© 2026 NOORVERSE · جميع الحقوق محفوظة</div>
 </footer>
 
+<script>
+(function(){var sl=document.querySelectorAll('.hero-slide'),dots=document.querySelectorAll('.hero-dots button'),t=document.getElementById('hc-t'),u=document.getElementById('hc-s'),i=0,timer;
+function show(n){i=(n+sl.length)%sl.length;sl.forEach(function(e,k){e.classList.toggle('on',k===i)});dots.forEach(function(e,k){e.classList.toggle('on',k===i)});t.textContent=sl[i].dataset.t;u.textContent=sl[i].dataset.s;}
+function start(){timer=setInterval(function(){show(i+1)},3500)}
+dots.forEach(function(d,k){d.addEventListener('click',function(){clearInterval(timer);show(k);start()})});
+var st=document.querySelector('.hero-stage');st.addEventListener('mouseenter',function(){clearInterval(timer)});st.addEventListener('mouseleave',start);start();})();
+</script>
 </body>
 </html>
