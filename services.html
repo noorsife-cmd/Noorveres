@@ -44,7 +44,14 @@
     .plan h3 {font-size:1.17rem}
     .price {font:600 clamp(1.85rem,3.2vw,2.8rem)/1.2 "Noto Serif",Georgia,serif;margin-block:1rem .25rem}
     .unit {font-size:.84rem;color:var(--muted)}
-    .plan .description {margin-block:.95rem 1.3rem;flex:1;color:var(--muted)}
+    .deliverables {list-style:none;padding:0;margin-block:.95rem 1.3rem;flex:1;color:var(--muted);direction:rtl}
+    .deliverables li {display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.55rem;align-items:baseline}
+    .deliverables li + li {margin-top:.45rem}
+    .deliverables .quantity {text-align:center;font-weight:700;color:var(--ink)}
+    .deliverables .detail {display:block;font-size:.88rem}
+    .deliverables .unquantified::before {content:"";width:.32rem;height:.32rem;border-radius:50%;background:var(--accent);justify-self:center;align-self:start;margin-top:.8em}
+    .deliverables .plan-notice {font-size:1.08rem;font-weight:700;color:#8c302c}
+    .plan-note {margin:0 0 1rem;padding:.55rem .75rem;background:var(--cream);border-inline-start:2px solid var(--accent);color:var(--muted);font-size:.88rem}
     .plan .actions {display:grid;gap:.6rem}
     .work {background:#faf7f3}
     .work-card {overflow:hidden;border:1px solid var(--line);background:white;border-radius:6px}
@@ -58,7 +65,7 @@
     @media(max-width:740px) {
       .wrap {width:calc(100% - 2rem)}
       .hero .wrap,.request .wrap,.grid {grid-template-columns:1fr}
-      .plan .description {margin-bottom:1rem}
+      .deliverables {margin-bottom:1rem}
     }
   </style>
   <script>
@@ -88,7 +95,10 @@
       <div class="grid">
         <article class="plan">
           <h3>إنتاج منتج رقمي</h3><p class="price"><bdi>$50</bdi></p><p class="unit">دفعة واحدة</p>
-          <p class="description">إنتاج منتج رقمي وإدراجه في المتجر.</p>
+          <ul class="deliverables" role="list">
+            <li><bdi class="quantity">1</bdi><span>منتج رقمي<span class="detail">يشمل الملف النهائي، ويُباع المنتج على موقعنا.</span></span></li>
+            <li class="unquantified"><strong class="plan-notice">لا يشمل التسويق.</strong></li>
+          </ul>
           <div class="actions">
             <a class="button payhip-buy-button" href="https://payhip.com/b/jMEZa" data-theme="none" data-product="jMEZa" data-method="overlay">ادفع الآن <bdi>$50</bdi></a>
             <a class="button secondary" href="https://calendly.com/nana-sife53/30min">احجز مكالمتك المجانية</a>
@@ -96,15 +106,31 @@
         </article>
         <article class="plan">
           <h3>إنتاج وتسويق</h3><p class="price"><bdi>$100</bdi></p><p class="unit">تسويق لمدة شهر</p>
-          <p class="description">إنتاج منتج رقمي وتسويقه لمدة شهر. نتفق مسبقًا على القنوات والمخرجات.</p>
+          <ul class="deliverables" role="list">
+            <li><bdi class="quantity">1</bdi><span>منتج رقمي</span></li>
+            <li><bdi class="quantity">1</bdi><span>شهر تسويق للمنتج على إنستغرام فقط</span></li>
+            <li><bdi class="quantity">1</bdi><span>ستوري يوميًا طوال الشهر للتفاعل مع المتابعين</span></li>
+            <li><bdi class="quantity">1</bdi><span>منشور خلال الشهر لشرح المنتج</span></li>
+            <li><bdi class="quantity">1</bdi><span>فيديو ريلز لجذب متابعين جدد</span></li>
+            <li><bdi class="quantity">2</bdi><span>فيديو مع ريز والمنتج<span class="detail">إضافة اختيارية تُدفع بشكل منفصل مقابل 30 دولارًا.</span></span></li>
+          </ul>
           <div class="actions">
             <a class="button payhip-buy-button" href="https://payhip.com/b/bExlv" data-theme="none" data-product="bExlv" data-method="overlay">ادفع الآن <bdi>$100</bdi></a>
             <a class="button secondary" href="https://calendly.com/nana-sife53/30min">احجز مكالمتك المجانية</a>
           </div>
         </article>
         <article class="plan">
-          <h3>المحتوى والإعلانات مع ريز</h3><p class="price"><bdi>$350</bdi></p><p class="unit">شهريًا</p>
-          <p class="description">خدمة مستقلة لصناعة المحتوى والإعلانات بالتعاون مع ريز. نحدد المخرجات الشهرية قبل بدء العمل.</p>
+          <h3>المحتوى والإعلانات مع ريز</h3><p class="price"><bdi>$350</bdi></p><p class="unit">لمدة 30 يومًا</p>
+          <ul class="deliverables" role="list">
+            <li><bdi class="quantity">2</bdi><span>حسابات تُدار على إنستغرام ولينكدإن</span></li>
+            <li><bdi class="quantity">4</bdi><span>فيديوهات ريلز لزيادة المتابعين</span></li>
+            <li><bdi class="quantity">8</bdi><span>صور للمنتج مع ريز لتعريف المتابعين بالمنتج</span></li>
+            <li><bdi class="quantity">4</bdi><span>صور للمنتج لتعريف المتابعين به</span></li>
+            <li><bdi class="quantity">2</bdi><span>ستوري خلال الشهر للتفاعل مع المتابعين</span></li>
+            <li><bdi class="quantity">30</bdi><span>منشورًا على إنستغرام ولينكدإن<span class="detail">تشمل كتابة الافتتاحيات والكابشن.</span></span></li>
+            <li class="unquantified"><strong>لا يشمل ميزانية الإعلانات المدفوعة.</strong></li>
+          </ul>
+          <p class="plan-note"><strong>ملاحظة:</strong> ريز شخصية افتراضية.</p>
           <div class="actions">
             <a class="button payhip-buy-button" href="https://payhip.com/b/azO0u" data-theme="none" data-product="azO0u" data-method="overlay">ادفع الآن <bdi>$350</bdi></a>
             <a class="button secondary" href="https://calendly.com/nbos7654321/30min">احجز مكالمتك المجانية</a>
