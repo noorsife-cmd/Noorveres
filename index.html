@@ -370,7 +370,8 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     nav { padding: 0.75rem 1.2rem; }
-    .nav-links { display:none; }
+    .nav-links { display:flex; gap:0; }
+    .nav-links li:not(:has(a[href="/services"])) { display:none; }
     .about-grid { grid-template-columns:1fr; gap:2.5rem; }
     .how-grid { grid-template-columns:1fr; }
     .step { border-left:none; border-bottom: 1px solid var(--border); }
@@ -463,6 +464,7 @@
   <ul class="nav-links">
     <li><a href="#about">عن المتجر</a></li>
     <li><a href="#products">المنتجات</a></li>
+    <li><a href="/services">الخدمات</a></li>
     <li><a href="#how">كيف يعمل</a></li>
     <li><a href="#faq">الأسئلة</a></li>
     <li><a href="#policies">السياسات</a></li>

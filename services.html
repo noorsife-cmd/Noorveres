@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="خدمات نورفيرس لإنتاج المنتجات الرقمية وتسويقها وصناعة المحتوى بالتعاون مع ريز.">
+  <link rel="icon" href="/assets/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>الخدمات | NOORVERSE</title>
+  <style>
+    :root {color-scheme:light;--ink:#3a2518;--muted:#6b5a4e;--paper:#fff;--cream:#fbf5ee;--line:#e9ded2;--accent:#a26636;--rose:#ecd9e0}
+    *,*::before,*::after {box-sizing:border-box}
+    body {margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.85 "Noto Sans Arabic",Tahoma,sans-serif}
+    h1,h2,h3,p,figure {margin:0}
+    a {color:inherit}
+    a:focus-visible,video:focus-visible {outline:3px solid #9b5b32;outline-offset:4px}
+    img {display:block;max-width:100%}
+    .wrap {width:min(1120px,calc(100% - 3rem));margin-inline:auto}
+    .top {border-bottom:1px solid var(--line)}
+    .top .wrap {display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:70px}
+    .brand {display:inline-flex;align-items:center;gap:.65rem;font:600 .9rem "Noto Serif",Georgia,serif;letter-spacing:.18em;text-decoration:none;direction:ltr}
+    .brand img {width:29px;height:29px;object-fit:contain}
+    .top nav {display:flex;gap:clamp(.6rem,3vw,2rem);font-size:.9rem}
+    .top nav a {text-decoration:none;white-space:nowrap}
+    .top nav a[aria-current] {color:#89502e;font-weight:700}
+    .hero {padding-block:clamp(3rem,7vw,6rem);background:linear-gradient(115deg,#fff 15%,#fbf2e9 95%)}
+    .hero .wrap {display:grid;grid-template-columns:1fr .85fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+    .eyebrow {font-size:.85rem;font-weight:700;color:#89502e;margin-bottom:.6rem}
+    h1 {font-size:clamp(2.15rem,5.5vw,4.4rem);line-height:1.25;max-width:13ch}
+    h2 {font-size:clamp(1.65rem,3.3vw,2.55rem);line-height:1.4}
+    .lead {color:var(--muted);max-width:36rem;margin-block:1.1rem 1.6rem}
+    .hero figure {border-radius:2px 52px 2px 2px;overflow:hidden;background:var(--rose);width:min(100%,320px);margin-inline:auto}
+    .hero video {display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#261b17}
+    .button {display:inline-flex;justify-content:center;align-items:center;gap:.5rem;padding:.62rem 1.1rem;min-height:46px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:white;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+    .button:hover {background:#583b2b}
+    .button.secondary {background:transparent;color:var(--ink)}
+    .button.secondary:hover {background:var(--cream)}
+    section:not(.hero) {padding-block:clamp(2.6rem,6vw,5rem)}
+    .section-head {margin-bottom:1.5rem}
+    .section-head p {color:var(--muted);margin-top:.55rem}
+    .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .plan {display:flex;flex-direction:column;border:1px solid var(--line);padding:clamp(1.15rem,2.5vw,2rem);border-radius:6px;background:white}
+    .plan:nth-child(2) {background:var(--cream);border-color:#d6b599}
+    .plan h3 {font-size:1.17rem}
+    .price {font:600 clamp(1.85rem,3.2vw,2.8rem)/1.2 "Noto Serif",Georgia,serif;margin-block:1rem .25rem}
+    .unit {font-size:.84rem;color:var(--muted)}
+    .plan .description {margin-block:.95rem 1.3rem;flex:1;color:var(--muted)}
+    .work {background:#faf7f3}
+    .work-card {overflow:hidden;border:1px solid var(--line);background:white;border-radius:6px}
+    .work-card video {display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#261b17}
+    .work-card figcaption {padding:.8rem 1rem;font-weight:700}
+    .request .wrap {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,5vw,4rem);align-items:start}
+    .booking-options {display:grid;gap:.8rem}
+    .booking-note {scroll-margin-top:1rem;border:1px solid var(--line);border-radius:6px;padding:clamp(1rem,3vw,1.8rem);background:var(--cream)}
+    .hint {color:var(--muted);font-size:.88rem}
+    footer {border-top:1px solid var(--line);padding-block:1.2rem;color:var(--muted);font-size:.9rem}
+    @media(max-width:740px) {
+      .wrap {width:calc(100% - 2rem)}
+      .hero .wrap,.request .wrap,.grid {grid-template-columns:1fr}
+      .plan .description {margin-bottom:1rem}
+    }
+  </style>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="/" aria-label="متجر نورفيرس"><img src="/assets/logo-mark.png" alt="">NOORVERSE</a>
+    <nav aria-label="التنقل الرئيسي"><a href="/">المتجر</a><a href="/services" aria-current="page">الخدمات</a></nav>
+  </div></header>
+  <main>
+    <section class="hero"><div class="wrap">
+      <div>
+        <p class="eyebrow">خدمات نورفيرس</p>
+        <h1>من فكرة إلى منتج رقمي</h1>
+        <p class="lead">إنتاج منتجات رقمية، وتسويقها، وصناعة المحتوى والإعلانات بالتعاون مع ريز. نستعين بالذكاء الاصطناعي في الإنتاج، مع التدقيق البشري قبل التسليم.</p>
+        <a class="button" href="https://calendly.com/nana-sife53/30min">احجز مكالمتك معنا</a>
+      </div>
+      <figure><video controls playsinline preload="metadata" poster="/assets/res-creator-day-poster.jpg" aria-label="Res — A Creator Day"><source src="/assets/res-creator-day.mp4" type="video/mp4"><a href="/assets/res-creator-day.mp4">شاهد الفيديو</a></video></figure>
+    </div></section>
+
+    <section id="packages"><div class="wrap">
+      <div class="section-head"><h2>باقات الخدمات</h2><p>احجز مكالمة لمناقشة الباقة ونطاق العمل والموعد قبل الدفع.</p></div>
+      <div class="grid">
+        <article class="plan">
+          <h3>إنتاج منتج رقمي</h3><p class="price"><bdi>$50</bdi></p><p class="unit">دفعة واحدة</p>
+          <p class="description">إنتاج منتج رقمي وإدراجه في المتجر.</p>
+          <a class="button secondary" href="https://calendly.com/nana-sife53/30min">احجز مكالمتك معنا</a>
+        </article>
+        <article class="plan">
+          <h3>إنتاج وتسويق</h3><p class="price"><bdi>$100</bdi></p><p class="unit">تسويق لمدة شهر</p>
+          <p class="description">إنتاج منتج رقمي وتسويقه لمدة شهر. نتفق مسبقًا على القنوات والمخرجات.</p>
+          <a class="button" href="https://calendly.com/nana-sife53/30min">احجز مكالمتك معنا</a>
+        </article>
+        <article class="plan">
+          <h3>المحتوى والإعلانات مع ريز</h3><p class="price"><bdi>$350</bdi></p><p class="unit">شهريًا</p>
+          <p class="description">خدمة مستقلة لصناعة المحتوى والإعلانات بالتعاون مع ريز. نحدد المخرجات الشهرية قبل بدء العمل.</p>
+          <a class="button secondary" href="https://calendly.com/nbos7654321/30min">احجز مكالمتك معنا</a>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="work" id="portfolio"><div class="wrap">
+      <div class="section-head"><h2>معرض الأعمال</h2><p>شاهدي نماذج من أعمال نورفيرس مباشرة هنا.</p></div>
+      <div class="grid">
+        <figure class="work-card">
+          <video controls playsinline preload="none" poster="/assets/res-creator-day-poster.jpg" aria-label="يوميات صناع المحتوى">
+            <source src="/assets/res-creator-day.mp4" type="video/mp4">
+          </video>
+          <figcaption>يوميات صناع المحتوى</figcaption>
+        </figure>
+        <figure class="work-card">
+          <video controls playsinline preload="none" poster="/assets/res-first-step-poster.jpg" aria-label="إعلانات ومحتوى ريز">
+            <source src="/assets/res-first-step.mp4" type="video/mp4">
+          </video>
+          <figcaption>إعلانات ومحتوى ريز</figcaption>
+        </figure>
+        <figure class="work-card">
+          <video controls playsinline preload="none" poster="/assets/res-one-priority-poster.jpg" aria-label="منظم حياتي">
+            <source src="/assets/res-one-priority.mp4" type="video/mp4">
+          </video>
+          <figcaption>منظم حياتي</figcaption>
+        </figure>
+      </div>
+    </div></section>
+
+    <section class="request" id="booking"><div class="wrap">
+      <div class="section-head">
+        <h2>احجز مكالمتك معنا</h2>
+        <p>نناقش فكرتك ونطاق العمل والموعد في مكالمة عبر Google Meet. بعد الاتفاق نرسل رابط الدفع الخاص بباقتك عبر Payhip.</p>
+        <p class="hint">يعتمد موعد التسليم على نطاق العمل واكتمال المتطلبات. خدمات التسويق لا تضمن مبيعات.</p>
+      </div>
+      <div class="booking-options">
+        <article class="booking-note">
+          <h3>مكالمة خدمات نورفيرس</h3>
+          <p>لإنتاج المنتجات الرقمية وتسويقها. مدة المكالمة 30 دقيقة عبر Google Meet.</p>
+          <a class="button" href="https://calendly.com/nana-sife53/30min">احجز موعد خدمات نورفيرس</a>
+        </article>
+        <article class="booking-note">
+          <h3>مكالمة المحتوى والإعلانات مع ريز</h3>
+          <p>لمناقشة المحتوى والإعلانات. مدة المكالمة 30 دقيقة عبر Google Meet.</p>
+          <a class="button" href="https://calendly.com/nbos7654321/30min">احجز موعد المحتوى والإعلانات</a>
+        </article>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap">NOORVERSE · <a href="/">العودة إلى المتجر</a></div></footer>
+</body>
+</html>

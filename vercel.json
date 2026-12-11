@@ -6,11 +6,19 @@
       "use": "@vercel/static"
     },
     {
+      "src": "services.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "assets/**",
       "use": "@vercel/static"
     }
   ],
   "routes": [
+    {
+      "src": "/services/?",
+      "dest": "/services.html"
+    },
     {
       "src": "/(.*)",
       "dest": "/$1"
